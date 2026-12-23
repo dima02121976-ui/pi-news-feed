@@ -14,3 +14,7 @@ RSS-лента Pi News
 ## Приложения дня
 
 - [LocalSend — передача файлов без облака](apps/localsend.md)
+
+## Видеоинструкции
+
+- [Малинка греется? Проверяем температуру](https://dima02121976-ui.github.io/pi-news-feed/videos/pi-temperature/)
