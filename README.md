@@ -11,6 +11,8 @@ RSS-лента Pi News
 - [Telegram](https://t.me/pinews_tools) · [ВКонтакте](https://vk.ru/pinews_tools) · [Дзен](https://dzen.ru/id/6b2c0d394704d7284313183b)
 - [RSS-лента](https://dima02121976-ui.github.io/pi-news-feed/feed.xml)
 
+[Каталог программ и проектов](https://dima02121976-ui.github.io/pi-news-feed/catalog/) — поиск и фильтры по системам.
+
 ## Приложения дня
 
 - [LocalSend — передача файлов без облака](apps/localsend.md)
