@@ -5,6 +5,8 @@ RSS-лента Pi News
 
 Практические руководства по Raspberry Pi, Linux, Windows и полезным открытым инструментам. Новые материалы появляются постепенно.
 
+[Сайт Pi News](https://dima02121976-ui.github.io/pi-news-feed/) — программы, инструкции и каналы проекта.
+
 - [Raspberry Pi: диагностика домашнего сервера за 60 секунд](guides/raspberry-pi-monitoring.md)
 - [Telegram](https://t.me/pinews_tools) · [ВКонтакте](https://vk.ru/pinews_tools)
 - [RSS-лента](https://dima02121976-ui.github.io/pi-news-feed/feed.xml)
