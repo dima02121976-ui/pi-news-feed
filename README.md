@@ -17,6 +17,8 @@ RSS-лента Pi News
 
 - [LocalSend — передача файлов без облака](apps/localsend.md)
 
+- [Meld — сравнение файлов и папок](apps/meld.md)
+
 ## Видеоинструкции
 
 - [Малинка греется? Проверяем температуру](https://dima02121976-ui.github.io/pi-news-feed/videos/pi-temperature/)
