@@ -1,0 +1,102 @@
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const feeds=[["../feed.xml","Telegram"],["../vk-feed.xml","ВК · RSS"]];
+const mediaNS="http://search.yahoo.com/mrss/";
+const base="https://dima02121976-ui.github.io/pi-news-feed/";
+const known={
+ "https://t.me/pinews_tools/128":{type:"Книга",name:"«Укус Питона» (A Byte of Python)",url:base+"books/byte-of-python/byte-of-python-ru.pdf",bytes:794256},
+ "https://t.me/pinews_tools/122":{type:"Книга",name:"Малинка без сюрпризов",url:base+"books/raspi-guide/raspi-guide-ru.pdf",bytes:78410,image:base+"assets/raspi-book-cover.jpg"},
+ "https://t.me/pinews_tools/126":{type:"Видео",name:"Малинка греется? — проверка температуры",url:base+"videos/pi-temperature/temperature.mp4",bytes:529399},
+ "https://t.me/pinews_tools/123":{type:"Программа",name:"SumatraPDF — лёгкая читалка PDF"}
+};
+const str=(el,tag)=>el.getElementsByTagName(tag)[0]?.textContent?.trim()||"";
+const norm=s=>s.toLocaleLowerCase("ru").replace(/ё/g,"е");
+const safe=s=>{try{const u=new URL(s,base);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return""}};
+const safeImage=s=>{const u=safe(s);if(!u)return"";let h=new URL(u).hostname;return h==="dima02121976-ui.github.io"||/(^|\.)telesco\.pe$/.test(h)||/(^|\.)telegram\.org$/.test(h)?u:""};
+const dateFmt=new Intl.DateTimeFormat("ru-RU",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Moscow"});
+const num=n=>n.toLocaleString("ru-RU");
+const fileSize=n=>n==null?"—":n>=1048576?(n/1048576).toLocaleString("ru-RU",{maximumFractionDigits:2})+" МиБ":(n/1024).toLocaleString("ru-RU",{maximumFractionDigits:1})+" КиБ";
+function element(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function link(url,txt,cls){let a=element("a",cls,txt);a.href=url;return a}
+function classify(title,body,source){
+ let t=norm(title);if(/книг|пособи|учебник/.test(t))return"Книга";
+ if(/видео|ролик/.test(t))return"Видео";
+ if(/приложение|программ|утилит|windirstat|sharex|sumatrapdf/.test(t)||source==="ВК · RSS"&&/программ|инструмент|анализатор/i.test(body))return"Программа";
+ if(/шутк|юмор|анекдот/.test(t))return"Юмор";
+ if(/вышло|новост|релиз|обновление/.test(t))return"Новости";
+ if(/raspberry|windows|android|linux|3d|провер|как |диагностик/i.test(t))return"Практика";
+ return"Другое";
+}
+function readFeed(xml,source){
+ const doc=new DOMParser().parseFromString(xml,"application/xml");
+ if(doc.querySelector("parsererror")||!doc.querySelector("rss > channel"))throw Error("Некорректный RSS");
+ return Array.from(doc.querySelectorAll("channel > item")).flatMap(item=>{
+   let title=str(item,"title"),url=safe(str(item,"link"));
+   if(!title||!url||/^(channel created|pi news pinned (?:a |an )?(?:video|photo|message|file)|pi news unpinned)/i.test(title))return[];
+   const raw=str(item,"description"),parsed=new DOMParser().parseFromString(raw,"text/html");
+   const body=parsed.body;
+   for(const unwanted of body.querySelectorAll("script,style,iframe,object,embed,svg"))unwanted.remove();
+   const links=Array.from(body.querySelectorAll("a[href]")).map(a=>({url:safe(a.getAttribute("href")),label:a.textContent.trim()})).filter(a=>a.url&&a.label).slice(0,20);
+   const img=body.querySelector("img[src]");
+   for(const b of body.querySelectorAll("br"))b.replaceWith(document.createTextNode("\n"));
+   for(const p of body.querySelectorAll("p,div,li"))p.append(document.createTextNode("\n"));
+   const text=body.textContent.replace(/\u00a0/g," ").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+   const md=item.getElementsByTagNameNS(mediaNS,"content")[0];
+   const ec=item.querySelector("enclosure");
+   const k=known[url]||{};
+   let bytes=k.bytes??null;
+   const contentUrl=safe(ec?.getAttribute("url")||"");
+   let attachment=k.url||"";
+   if(!attachment&&contentUrl&&!String(ec?.getAttribute("type")||"").startsWith("image/")){
+     attachment=contentUrl;
+     let length=Number(ec?.getAttribute("length"));if(Number.isSafeInteger(length)&&length>0)bytes=length;
+   }
+   const ts=Date.parse(str(item,"pubDate"));
+   const image=safeImage(k.image||md?.getAttribute("url")||img?.getAttribute("src")||"");
+   return [{title:k.name||title,url,text,links,source,type:k.type||classify(title,text,source),date:Number.isFinite(ts)?ts:null,bytes,attachment,image,chars:[...text].length}];
+ });
+}
+let all=[];
+let view="tiles";
+try{let v=localStorage.getItem("pinews-publications-view");if(["tiles","list","compact"].includes(v))view=v}catch{}
+function setView(v){view=v;document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));try{localStorage.setItem("pinews-publications-view",v)}catch{}render()}
+function dateOrder(a,b,dir){if(a.date==null)return b.date==null?0:1;if(b.date==null)return -1;return dir*(a.date-b.date)}
+function sizeOrder(a,b,dir){if(a.bytes==null)return b.bytes==null?0:1;if(b.bytes==null)return -1;return dir*(a.bytes-b.bytes)}
+function sortRows(items,key){
+ let cmp={new:(a,b)=>dateOrder(a,b,-1),old:(a,b)=>dateOrder(a,b,1),az:(a,b)=>a.title.localeCompare(b.title,"ru"),za:(a,b)=>b.title.localeCompare(a.title,"ru"),long:(a,b)=>b.chars-a.chars,short:(a,b)=>a.chars-b.chars,large:(a,b)=>sizeOrder(a,b,-1),small:(a,b)=>sizeOrder(a,b,1)}[key];
+ return items.sort((a,b)=>cmp(a,b)||dateOrder(a,b,-1)||a.title.localeCompare(b.title,"ru")||a.url.localeCompare(b.url));
+}
+function meta(p){let m=element("div","meta");m.append(element("span","tag",p.type),element("span","source",p.source),element("span","",p.date==null?"Дата неизвестна":dateFmt.format(p.date)));return m}
+function preview(p){
+ const c=element("div","cover");
+ const fallback=element("div","fallback");fallback.append(element("strong","","PiNews"),element("span","",p.type));c.append(fallback);
+ if(p.image){const img=element("img");img.alt="Иллюстрация к публикации: "+p.title;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("load",()=>fallback.hidden=true);img.addEventListener("error",()=>{img.remove();fallback.hidden=false});c.prepend(img);img.src=p.image;fallback.hidden=true;}
+ return c;
+}
+function actions(p){const box=element("div","actions");box.append(link(p.url,"Открыть публикацию ↗","pill"));if(p.attachment)box.append(link(p.attachment,p.type==="Книга"?"Скачать PDF":p.type==="Видео"?"Смотреть видео":"Скачать файл","pill secondary"));return box}
+function card(p){
+ const a=element("article","post");a.dataset.date=p.date??"";a.dataset.size=p.bytes??"";a.dataset.chars=p.chars;a.dataset.title=p.title;
+ const copy=element("div","copy");const h=element("h2");h.append(link(p.url,p.title));let text=p.text.replace(/\s+/g," ").trim();if(text.length>210)text=text.slice(0,207).trimEnd()+"…";
+ copy.append(meta(p),h,element("p","excerpt",text),element("p","size",num(p.chars)+" знаков"+(p.bytes!=null?" · файл "+fileSize(p.bytes):"")));
+ const d=element("details");d.append(element("summary","","Читать полностью"),element("p","",p.text)); for(const l of p.links)if(l.url!==p.url&&l.url!==p.attachment)d.append(link(l.url,l.label));copy.append(d,actions(p));a.append(preview(p),copy);return a;
+}
+function table(rows){const w=element("div","table-scroll");const t=element("table");const head=element("thead"),tr=element("tr");for(const h of ["Публикация","Рубрика","Источник","Дата (МСК)","Текст","Файл"])tr.append(element("th","",h));head.append(tr);const b=element("tbody");for(const p of rows){let r=element("tr");r.dataset.date=p.date??"";r.dataset.size=p.bytes??"";r.dataset.chars=p.chars;r.dataset.title=p.title;let title=element("td","title");title.append(link(p.url,p.title),element("span","mini","Открыть публикацию ↗"));r.append(title);for(const [label,value] of [["Рубрика",p.type],["Источник",p.source],["Дата",p.date==null?"—":dateFmt.format(p.date)],["Текст",num(p.chars)+" зн."]]){let c=element("td","",value);c.dataset.label=label;r.append(c)}let f=element("td");f.dataset.label="Файл";if(p.attachment)f.append(link(p.attachment,fileSize(p.bytes)+" ↗"));else f.textContent=fileSize(p.bytes);r.append(f);b.append(r)}t.append(head,b);w.append(t);return w}
+function render(){
+ const terms=norm($("search").value).trim().split(/\s+/).filter(Boolean);
+ const cutoff=$("period").value?Date.now()-Number($("period").value)*86400000:null;
+ const items=sortRows(all.filter(p=>(!$("type").value||$("type").value===p.type)&&(!$("source").value||$("source").value===p.source)&&(cutoff==null||p.date!=null&&p.date>=cutoff)&&terms.every(w=>norm(p.title+" "+p.text+" "+p.type+" "+p.source).includes(w))),$("sort").value);
+ $("results").className="results "+view;$("results").replaceChildren(...(view==="compact"&&items.length?[table(items)]:items.map(card)));
+ $("status").textContent="Показано "+num(items.length)+" из "+num(all.length);
+ $("empty").hidden=items.length>0;
+}
+for(const id of ["search","type","source","period","sort"])$(id).addEventListener(id==="search"?"input":"change",render);
+$("reset").addEventListener("click",()=>{$("search").value="";$("type").value="";$("source").value="";$("period").value="";$("sort").value="new";render()});
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+Promise.allSettled(feeds.map(async ([path,source])=>{const response=await fetch(path,{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);return readFeed(await response.text(),source)})).then(results=>{
+ const seen=new Set();all=results.flatMap(x=>x.status==="fulfilled"?x.value:[]).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true});
+ const failed=results.filter(x=>x.status==="rejected").length;
+ if(failed){$("alert").hidden=false;$("alert").textContent=failed===results.length?"Лента временно недоступна. Попробуйте обновить страницу или откройте каталог.":"Один из источников временно недоступен. Показаны доступные публикации."}
+ render();
+}).catch(()=>{$("alert").hidden=false;$("alert").textContent="Лента временно недоступна. Откройте каталог.";render()});
+})();
