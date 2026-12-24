@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {parseJPEG,categories,hasMetadata,MAX_BYTES} from '../core.mjs';
+const f=n=>read(new URL(n,import.meta.url));
+test('real JPEG no metadata, dimensions',()=>{let x=parseJPEG(f('plain.jpg'));assert.equal(hasMetadata(x),false);assert.equal(x.width,640);assert.equal(x.height,480);assert.equal(categories(x).filter(c=>c.found).length,0)});
+for(const type of ['le','be'])test('EXIF '+type+' with GPS, serial and date',()=>{let x=parseJPEG(f('exif-'+type+'.jpg'));assert.equal(x.exif,true);assert.equal(x.gps,true);assert.equal(x.coordinates,true);assert.equal(x.make,'Pi News');assert.equal(x.model,'Demo 01');assert.equal(x.date,'2026:12:24 12:01:00');assert.equal(x.serial,true);assert.equal(x.software,'Example editor');assert.equal(categories(x).filter(c=>c.found).length,5);assert(!JSON.stringify(categories(x)).includes('SYNTHETIC'))});
+test('XMP',()=>assert.equal(parseJPEG(f('xmp.jpg')).xmp,true));
+test('APP13',()=>assert.equal(parseJPEG(f('iptc.jpg')).iptc,true));
+test('JPEG comment',()=>assert.equal(parseJPEG(f('comment.jpg')).comment,true));
+test('damaged EXIF is not treated as anonymous',()=>{let x=parseJPEG(f('bad-exif.jpg'));assert(x.exif);assert(x.warnings.length);assert(hasMetadata(x))});
+test('not JPEG',()=>assert.throws(()=>parseJPEG(new Uint8Array([0,1,2,3]))));
+test('truncated segment',()=>assert.throws(()=>parseJPEG(new Uint8Array([255,216,255,225,0,50,0]))));
+test('missing scan',()=>assert.throws(()=>parseJPEG(new Uint8Array([255,216,255,217]))));
+test('invalid length',()=>assert.throws(()=>parseJPEG(new Uint8Array([255,216,255,225,0,1]))));
+test('size limit',()=>assert.throws(()=>parseJPEG(new Uint8Array(MAX_BYTES+1))));
+test('short APP1 cannot cross segment to match EXIF',()=>{const plain=f('plain.jpg');let b=Buffer.concat([plain.subarray(0,2),Buffer.from([255,225,0,2]),plain.subarray(2)]);assert.equal(parseJPEG(b).exif,false)});
+test('metadata removed from plain JPEG',()=>{assert.equal(hasMetadata(parseJPEG(f('plain.jpg'))),false)});

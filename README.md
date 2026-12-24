@@ -1,7 +1,6 @@
-# pi-news-feed
-RSS-лента Pi News
+# Pi News — бесплатные инструменты, Raspberry Pi, Linux и DIY
 
-## Pi News — техника и DIY
+Практический каталог и RSS-лента Pi News
 
 Практические руководства по Raspberry Pi, Linux, Windows и полезным открытым инструментам. Новые материалы появляются постепенно.
 
@@ -12,6 +11,10 @@ RSS-лента Pi News
 - [RSS-лента](https://dima02121976-ui.github.io/pi-news-feed/feed.xml)
 
 [Каталог программ и проектов](https://dima02121976-ui.github.io/pi-news-feed/catalog/) — поиск и фильтры по системам.
+
+## Бесплатный веб-тест: что скрыто в вашем фото?
+
+[Проверить JPEG локально](https://dima02121976-ui.github.io/pi-news-feed/metadata-check/) — GPS, EXIF и другие метаданные; создание отдельной копии без загрузки исходного фото. [Исходники и тесты](metadata-check/README.md).
 
 ## Приложения дня
 
