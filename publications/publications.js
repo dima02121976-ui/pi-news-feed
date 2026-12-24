@@ -11,7 +11,7 @@ const known={
 };
 const str=(el,tag)=>el.getElementsByTagName(tag)[0]?.textContent?.trim()||"";
 const norm=s=>s.toLocaleLowerCase("ru").replace(/ё/g,"е");
-const safe=s=>{try{const u=new URL(s,base);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return""}};
+const safe=s=>{if(typeof s!=="string"||!s.trim())return"";try{const u=new URL(s,base);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return""}};
 const safeImage=s=>{const u=safe(s);if(!u)return"";let h=new URL(u).hostname;return h==="dima02121976-ui.github.io"||/(^|\.)telesco\.pe$/.test(h)||/(^|\.)telegram\.org$/.test(h)?u:""};
 const dateFmt=new Intl.DateTimeFormat("ru-RU",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Moscow"});
 const num=n=>n.toLocaleString("ru-RU");
@@ -68,7 +68,7 @@ function sortRows(items,key){
 }
 function meta(p){let m=element("div","meta");m.append(element("span","tag",p.type),element("span","source",p.source),element("span","",p.date==null?"Дата неизвестна":dateFmt.format(p.date)));return m}
 function preview(p){
- const c=element("div","cover");
+ const c=element("div",p.type==="Книга"?"cover book":"cover");
  const fallback=element("div","fallback");fallback.append(element("strong","","PiNews"),element("span","",p.type));c.append(fallback);
  if(p.image){const img=element("img");img.alt="Иллюстрация к публикации: "+p.title;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("load",()=>fallback.hidden=true);img.addEventListener("error",()=>{img.remove();fallback.hidden=false});c.prepend(img);img.src=p.image;fallback.hidden=true;}
  return c;
