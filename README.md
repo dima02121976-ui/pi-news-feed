@@ -36,3 +36,7 @@
 
 - [Центр поддержки Pi News](https://dima02121976-ui.github.io/pi-news-feed/support/) — ошибки, предложения, вопросы.
 - [Открытые обращения](https://github.com/dima02121976-ui/pi-news-feed/issues). Не публикуйте личные данные и секреты.
+
+Если материалы Pi News оказались полезными, поддержите проект звёздной реакцией ⭐ в Telegram. Заработанные звёзды направляем на продвижение канала. Бесплатные программы и инструкции остаются доступны всем.
+
+[Поддержать проект](https://dima02121976-ui.github.io/pi-news-feed/support/#funding) · [Telegram Pi News](https://t.me/pinews_tools)
