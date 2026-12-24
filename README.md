@@ -22,3 +22,9 @@ RSS-лента Pi News
 ## Видеоинструкции
 
 - [Малинка греется? Проверяем температуру](https://dima02121976-ui.github.io/pi-news-feed/videos/pi-temperature/)
+
+## Библиотека
+
+- [Открытые технические книги](https://dima02121976-ui.github.io/pi-news-feed/books/)
+- [Укус Питона: полный PDF](https://dima02121976-ui.github.io/pi-news-feed/books/byte-of-python/) — Swaroop C H, Владимир Смоляр; CC BY-SA 3.0.
+- [Малинка без сюрпризов](https://dima02121976-ui.github.io/pi-news-feed/books/raspi-guide/)
