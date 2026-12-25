@@ -22,6 +22,8 @@
 
 - [Meld — сравнение файлов и папок](apps/meld.md)
 
+- [Syncthing — синхронизация папок без облака](apps/syncthing.md)
+
 ## Видеоинструкции
 
 - [Малинка греется? Проверяем температуру](https://dima02121976-ui.github.io/pi-news-feed/videos/pi-temperature/)
