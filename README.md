@@ -42,3 +42,8 @@
 Если материалы Pi News оказались полезными, поддержите проект звёздной реакцией ⭐ в Telegram. Заработанные звёзды направляем на продвижение канала. Бесплатные программы и инструкции остаются доступны всем.
 
 [Поддержать проект](https://dima02121976-ui.github.io/pi-news-feed/support/#funding) · [Telegram Pi News](https://t.me/pinews_tools)
+
+## Справочник технических проблем
+
+- [Технические решения Pi News](https://dima02121976-ui.github.io/pi-news-feed/solutions/) — поиск по симптомам и безопасная диагностика.
+- [No space left on device, но место есть](https://dima02121976-ui.github.io/pi-news-feed/solutions/no-space-left/) — как проверять блоки, inode и нужную файловую систему.
