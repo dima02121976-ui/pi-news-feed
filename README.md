@@ -47,3 +47,8 @@
 
 - [Технические решения Pi News](https://dima02121976-ui.github.io/pi-news-feed/solutions/) — поиск по симптомам и безопасная диагностика.
 - [No space left on device, но место есть](https://dima02121976-ui.github.io/pi-news-feed/solutions/no-space-left/) — как проверять блоки, inode и нужную файловую систему.
+
+## Библиотека проверенных скриптов
+
+- [Скрипты Pi News](https://dima02121976-ui.github.io/pi-news-feed/scripts/) — локальные инструменты с исходниками и тестами.
+- [Disk Check 1.0.0](https://dima02121976-ui.github.io/pi-news-feed/scripts/disk-check/) — диагностика доступных блоков и inode Linux, только чтение; 8 тестов на Raspberry Pi.
