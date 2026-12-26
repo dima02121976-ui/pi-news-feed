@@ -33,6 +33,8 @@ python3 -c 'import hashlib; f=open("file.bin","rb"); print(hashlib.file_digest(f
 Проверено 26.12.2026 около 13:57 МСК: документация GNU Coreutils (раздел Summarizing files, https://www.gnu.org/software/coreutils/manual/coreutils.pdf), OpenSSL 3.5 openssl-dgst (https://docs.openssl.org/3.5/man1/openssl-dgst/), Python 3.13 hashlib (https://docs.python.org/3.13/library/hashlib.html). Цифры не из документации, а из собственного теста.
 
 ## Воспроизведение
+[Скачать проверенный Python-сценарий](../resources/pinews-sha256-bench.py).
+
 Скопируйте этот код в `sha256_bench.py`, запустите `python3 sha256_bench.py` на Linux с Python >=3.11, sha256sum и openssl. Код только создаёт и удаляет собственную временную папку, не устанавливает пакетов и не использует файлы пользователя. На другой системе результаты будут отличаться. 
 ```python
 import hashlib, json, os, platform, random, re, shutil, statistics, subprocess, sys, tempfile, time
