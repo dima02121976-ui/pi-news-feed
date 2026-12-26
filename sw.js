@@ -1,0 +1,14 @@
+"use strict";
+const BASE="/pi-news-feed/", CACHE="pi-news-shell-2026-12-26-v1";
+const shell=["","start/","search/","offline/","assets/pinews-experience.css","assets/pinews-core.js","assets/pinews-index.js","assets/pinews-reader.js","assets/pinews-pages.js","assets/pinews-pwa.js","favicon.svg","manifest.webmanifest","assets/pwa-192.png","assets/pwa-512.png"].map(x=>BASE+x), nav=new Set(["","start/","search/","series/","downloads/","compare/","reading-list/","new/","status/","offline/","catalog/","publications/","books/","solutions/","scripts/","support/","videos/pi-temperature/","catalog/localsend/","catalog/sharex/","catalog/sumatrapdf/","catalog/pi-diagnostics/","catalog/meld/","catalog/windirstat/","catalog/3d-mounting/","catalog/kde-connect/","books/byte-of-python/","books/raspi-guide/","solutions/no-space-left/","scripts/disk-check/"].map(x=>BASE+x)), assets=new Set(["assets/pinews-experience.css","assets/pinews-core.js","assets/pinews-index.js","assets/pinews-reader.js","assets/pinews-pages.js","assets/pinews-pwa.js","favicon.svg","manifest.webmanifest","assets/pwa-192.png","assets/pwa-512.png","assets/pinews-downloads.js","catalog/catalog.css","catalog/view-options.css","catalog/view-options.js","publications/publications.css","publications/publications.js","assets/localsend-pinews.jpg","assets/sharex-pinews.jpg","assets/sumatrapdf-pinews.jpg","assets/meld-pinews.jpg","assets/windirstat-pinews.jpg","assets/kdeconnect-pinews.jpg","assets/3d-mounting-pinews.jpg","assets/raspi-book-cover.jpg","assets/byte-of-python-title.jpg","videos/pi-temperature/poster.jpg"].map(x=>BASE+x));
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(async c=>{for(const path of shell){const r=await fetch(path,{cache:"reload",credentials:"omit"});if(!r.ok||r.redirected)throw Error("Офлайн-оболочка недоступна: "+path);await c.put(path,r)}})));
+self.addEventListener("activate",e=>e.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("pi-news-shell-")&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
+self.addEventListener("message",e=>{if(e.data==="PI_NEWS_UPDATE")self.skipWaiting()});
+self.addEventListener("fetch",e=>{
+  const r=e.request,u=new URL(r.url);let p=u.pathname.replace(/index\.html$/,"");
+  if(r.method!=="GET"||u.origin!==self.location.origin||u.search||u.hash)return;
+  if(r.mode==="navigate"&&nav.has(p)){
+    e.respondWith((async()=>{const c=await caches.open(CACHE);try{const x=await fetch(r);if(x.ok&&!x.redirected&&x.headers.get("content-type")?.includes("text/html"))await c.put(p,x.clone());return x}catch{return await c.match(p)||await c.match(BASE+"offline/")||Response.error()}})());return;
+  }
+  if(assets.has(u.pathname))e.respondWith((async()=>{const c=await caches.open(CACHE);try{const x=await fetch(r);if(x.ok&&!x.redirected)await c.put(u.pathname,x.clone());return x}catch{return await c.match(u.pathname)||Response.error()}})());
+});

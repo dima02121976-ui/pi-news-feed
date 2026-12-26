@@ -1,0 +1,23 @@
+(()=>{"use strict";const C=window.PiNewsCore,index=window.PiNewsIndex||[];if(!C)return;const {E,A}=C;const root=document.documentElement;
+const key="pinews.theme.v1";let theme=C.get(key,"system");if(!["system","dark","light"].includes(theme))theme="system";const media=matchMedia("(prefers-color-scheme: light)");
+function applyTheme(){root.dataset.piTheme=theme==="system"?(media.matches?"light":"dark"):theme}
+applyTheme();media.addEventListener?.("change",()=>{if(theme==="system")applyTheme()});
+const path=location.pathname.replace(/index\.html$/,"").replace(/\/+$/,"/");const current=index.find(r=>r.url===path);const valid=new Set(index.map(r=>r.url));const main=document.querySelector("main");if(!main)return;
+const navigation=E("nav",null,"pi-nav");navigation.setAttribute("aria-label","Быстрые разделы Pi News");
+for(const [p,t] of [["","Главная"],["start/","Начать здесь"],["search/","Поиск по сайту"],["new/","Новое"],["series/","Серии"],["downloads/","Файлы"],["compare/","Сравнение"],["reading-list/","Мой список"],["status/","Статус сайта"]]){const a=A(C.base+p,t);if(C.base+p===path)a.setAttribute("aria-current","page");navigation.append(a)}
+main.prepend(navigation);
+const controls=E("div",null,"pi-tools");controls.setAttribute("aria-label","Локальные настройки сайта");
+const label=E("label","Тема: "),sel=E("select");sel.setAttribute("aria-label","Цветовая тема");for(const [v,t] of [["system","Системная"],["dark","Тёмная"],["light","Светлая"]]){const o=E("option",t);o.value=v;sel.append(o)}sel.value=theme;sel.onchange=()=>{theme=sel.value;C.put(key,theme);applyTheme()};label.append(sel);controls.append(label);
+const isReader=main.dataset.piReader==="true";
+function settingSelect(name,key,opts,def,prop){let val=C.get(key,def);if(!opts.some(o=>o[0]===val))val=def;root.style.setProperty(prop,val);const l=E("label",name+": "),s=E("select");s.setAttribute("aria-label",name);for(const [v,t] of opts){const o=E("option",t);o.value=v;s.append(o)}s.value=val;s.onchange=()=>{C.put(key,s.value);root.style.setProperty(prop,s.value)};l.append(s);controls.append(l)}
+if(isReader){main.classList.add("pi-reading");settingSelect("Текст","pinews.read.font.v1",[["1rem","Обычный"],["1.125rem","Крупный"],["1.25rem","Очень крупный"]],"1rem","--pi-read-font");settingSelect("Ширина","pinews.read.width.v1",[["680px","Узкая"],["820px","Обычная"],["1080px","Широкая"]],"820px","--pi-read-width");const print=E("button","Печать / PDF","pi-btn");print.type="button";print.onclick=()=>window.print();controls.append(print)}
+if(current&&isReader){const fav=E("button",null,"pi-btn");fav.type="button";const status=E("span",null,"pi-copy-error");status.setAttribute("role","status");function render(){const yes=C.paths(C.FAV,valid).includes(path);fav.setAttribute("aria-pressed",String(yes));fav.textContent=yes?"★ В избранном":"☆ В избранное"}render();fav.onclick=()=>{const old=C.paths(C.FAV,valid);let next=old.includes(path)?old.filter(p=>p!==path):C.addPath(old,path);status.textContent=C.put(C.FAV,next)?"":"Браузер не разрешил локальное сохранение.";render()};controls.append(fav,status);
+if(C.get(C.HIST_ON,false)===true)C.put(C.HIST,C.addPath(C.paths(C.HIST,valid),path,30))}
+navigation.after(controls);
+if(isReader){
+  const area=main.querySelector("article")||main;
+  const hs=[...area.querySelectorAll("h2,h3")].filter(h=>!h.closest(".pi-related,.pi-toc"));
+  if(hs.length>=2){const toc=E("details",null,"pi-toc");toc.open=true;toc.append(E("summary","Содержание"));const ol=E("ol");let n=0;for(const h of hs){if(!h.id){let id;do{id="pi-section-"+(++n)}while(document.getElementById(id));h.id=id}const li=E("li");li.append(A("#"+encodeURIComponent(h.id),h.textContent.trim()));ol.append(li)}toc.append(ol);const h1=area.querySelector("h1");if(h1)h1.after(toc)}
+  for(const block of area.querySelectorAll("pre[data-copy-safe]")){const actions=E("div",null,"pi-code-actions"),button=E("button","Копировать","pi-btn"),status=E("span","");status.setAttribute("role","status");button.type="button";actions.append(button,status);block.before(actions);button.onclick=async()=>{const exact=block.textContent;try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(exact);status.textContent="Скопировано. Команда не запускалась."}catch{try{const selection=window.getSelection(),range=document.createRange();range.selectNodeContents(block);selection.removeAllRanges();selection.addRange(range);status.textContent="Текст выделен. Нажмите Ctrl+C или «Копировать» в меню."}catch{status.textContent="Выделите видимый текст вручную."}}}}
+}
+})();
