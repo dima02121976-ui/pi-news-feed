@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Pi News: Собственные релизы</title><link>https://dima02121976-ui.github.io/pi-news-feed/</link><description>Тематическая подборка опубликованных материалов Pi News.</description><language>ru</language><atom:link href="https://dima02121976-ui.github.io/pi-news-feed/resources/rss-releases.xml" rel="self" type="application/rss+xml"/>
+<item><title>Disk Check 1.0.0</title><link>https://dima02121976-ui.github.io/pi-news-feed/scripts/disk-check/</link><guid isPermaLink="true">https://dima02121976-ui.github.io/pi-news-feed/scripts/disk-check/</guid><pubDate>Fri, 25 Dec 2026 17:47:55 GMT</pubDate><description>Локальная проверка блоков и inode, только чтение.</description></item>
+</channel></rss>

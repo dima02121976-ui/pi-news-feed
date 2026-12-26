@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Pi News: 3D-печать</title><link>https://dima02121976-ui.github.io/pi-news-feed/</link><description>Тематическая подборка опубликованных материалов Pi News.</description><language>ru</language><atom:link href="https://dima02121976-ui.github.io/pi-news-feed/resources/rss-printing.xml" rel="self" type="application/rss+xml"/>
+<item><title>STL/3MF и расчёт расхода материала</title><link>https://github.com/dima02121976-ui/pi-news-feed/blob/main/guides/pinews-formats-units-20261226.md</link><guid isPermaLink="true">https://github.com/dima02121976-ui/pi-news-feed/blob/main/guides/pinews-formats-units-20261226.md</guid><pubDate>Sat, 26 Dec 2026 09:57:35 GMT</pubDate><description>Разбор форматов, единиц, объёма и массы на синтетических примерах.</description></item>
+</channel></rss>

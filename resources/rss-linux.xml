@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Pi News: Linux и Малинка</title><link>https://dima02121976-ui.github.io/pi-news-feed/</link><description>Тематическая подборка опубликованных материалов Pi News.</description><language>ru</language><atom:link href="https://dima02121976-ui.github.io/pi-news-feed/resources/rss-linux.xml" rel="self" type="application/rss+xml"/>
+<item><title>Linux и Малинка с нуля: пятёрка упражнений</title><link>https://github.com/dima02121976-ui/pi-news-feed/blob/main/guides/pinews-linux-course-20261226.md</link><guid isPermaLink="true">https://github.com/dima02121976-ui/pi-news-feed/blob/main/guides/pinews-linux-course-20261226.md</guid><pubDate>Sat, 26 Dec 2026 10:00:41 GMT</pubDate><description>Пять практических уроков с безопасными локальными упражнениями.</description></item>
+</channel></rss>
