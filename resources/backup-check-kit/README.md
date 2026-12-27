@@ -1,6 +1,6 @@
 # Pi News • практический набор 01
 
-![Концептуальная иллюстрация](poster.png)
+![Архив, щит и лупа](poster.png)
 
 **Проверка резервной копии и восстановление одного вымышленного файла.** Бесплатное занятие на 10 минут; опубликовано 26.12.2026.
 
@@ -24,4 +24,4 @@ python3 practice.py --restore
 
 Источники: [Python zipfile](https://docs.python.org/3/library/zipfile.html), [Python hashlib](https://docs.python.org/3/library/hashlib.html), [CISA StopRansomware Guide, стр. 5](https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf#page=5); проверены 26.12.2026.
 
-[Pi Backup Inspector 1.0-rc1](../../tools/pi-backup-inspector/) — отдельная локальная программа. Этот комплект бесплатен для использования как упражнение; отдельная лицензия распространения учебных материалов не заявлена. Иллюстрация — концептуальная.
+[Pi Backup Inspector 1.0-rc1](../../tools/pi-backup-inspector/) — отдельная локальная программа. Этот комплект бесплатен для использования как упражнение; отдельная лицензия распространения учебных материалов не заявлена.
