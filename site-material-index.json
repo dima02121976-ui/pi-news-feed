@@ -3,7 +3,7 @@
   "timezone": "Europe/Moscow",
   "scope": "Уникальные самостоятельные материалы на сайте; повторные ссылки на карточки и перевод одного материала не считаются новыми. Не RSS публикации, не служебные страницы.",
   "unique_count": 18,
-  "section_unique_count": 16,
+  "section_unique_count": 18,
   "source": "Первое добавление файла в main и успешное развёртывание GitHub Pages этого коммита.",
   "materials": [
     {
@@ -132,6 +132,7 @@
       "url": "https://dima02121976-ui.github.io/pi-news-feed/books/byte-of-python/",
       "title": "Укус Питона",
       "sections": [
+        "catalog",
         "books"
       ],
       "published_date_msk": "2026-12-24",
@@ -142,6 +143,7 @@
       "url": "https://dima02121976-ui.github.io/pi-news-feed/books/raspi-guide/",
       "title": "Малинка без сюрпризов",
       "sections": [
+        "catalog",
         "books"
       ],
       "published_date_msk": "2026-12-24",
@@ -152,6 +154,7 @@
       "url": "https://dima02121976-ui.github.io/pi-news-feed/scripts/disk-check/",
       "title": "Disk Check",
       "sections": [
+        "catalog",
         "scripts"
       ],
       "published_date_msk": "2026-12-25",
@@ -162,6 +165,7 @@
       "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/no-space-left/",
       "title": "«No space left on device», но на диске есть место?",
       "sections": [
+        "catalog",
         "solutions"
       ],
       "published_date_msk": "2026-12-25",
@@ -172,6 +176,7 @@
       "url": "https://dima02121976-ui.github.io/pi-news-feed/metadata-check/",
       "title": "Что расскажет ваше фото?",
       "sections": [
+        "catalog",
         "standalone"
       ],
       "published_date_msk": "2026-12-24",
@@ -191,6 +196,7 @@
       "url": "https://dima02121976-ui.github.io/pi-news-feed/videos/pi-temperature/",
       "title": "Малинка греется?",
       "sections": [
+        "catalog",
         "standalone"
       ],
       "published_date_msk": "2026-12-23",
