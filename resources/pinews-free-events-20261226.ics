@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pi News//Free technical events//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fosdem2027@pinews.example
+DTSTAMP:20261226T100000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270201
+SUMMARY:FOSDEM 2027 (Brussels)
+LOCATION:ULB Solbosch\, Brussels\, Belgium
+URL:https://www.fosdem.org/2027/news/fosdem-2027-dates/
+DESCRIPTION:Free attendance\; registration not required. Travel not include
+ d.
+END:VEVENT
+END:VCALENDAR

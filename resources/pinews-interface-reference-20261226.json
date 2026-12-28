@@ -1,0 +1,33 @@
+{
+  "checked_on": "2026-12-26",
+  "records": [
+    {
+      "model": "ESP32-DevKitC V4",
+      "module": "ESP32-WROOM-32E",
+      "usb": "USB-UART",
+      "interfaces": [
+        "I2C",
+        "SPI",
+        "UART",
+        "PWM",
+        "ADC"
+      ],
+      "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+    },
+    {
+      "model": "ESP32-S3-DevKitC-1",
+      "revision": "v1.1",
+      "usb": [
+        "USB-UART",
+        "ESP32-S3 native USB"
+      ],
+      "native_usb_gpio": [
+        19,
+        20
+      ],
+      "rgb_led_gpio": 38,
+      "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+    }
+  ],
+  "notes": "GPIO numbers are identifiers, not physical header pin numbers. Verify exact module and board revision."
+}

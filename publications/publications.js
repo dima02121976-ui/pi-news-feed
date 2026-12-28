@@ -3,6 +3,28 @@ const $=id=>document.getElementById(id);
 const feeds=[["../feed.xml","Telegram"],["../vk-feed.xml","ВК · RSS"]];
 const mediaNS="http://search.yahoo.com/mrss/";
 const base="https://dima02121976-ui.github.io/pi-news-feed/";
+// Curated, first-party website thumbnails; exact article URLs only. RSS and attachments stay unchanged.
+const thumbnailOverrides=Object.freeze({
+ "https://t.me/pinews_tools/115":base+"assets/publication-thumbs/post-115.webp",
+ "https://t.me/pinews_tools/119":base+"assets/publication-thumbs/post-119.webp",
+ "https://t.me/pinews_tools/120":base+"assets/publication-thumbs/post-120.webp",
+ "https://t.me/pinews_tools/121":base+"assets/publication-thumbs/post-121.webp",
+ "https://t.me/pinews_tools/132":base+"assets/publication-thumbs/post-132.webp",
+ "https://t.me/pinews_tools/133":base+"assets/publication-thumbs/post-133.webp",
+ "https://t.me/pinews_tools/134":base+"assets/publication-thumbs/post-134.webp",
+ "https://t.me/pinews_tools/136":base+"assets/publication-thumbs/post-136.webp",
+ "https://t.me/pinews_tools/137":base+"assets/publication-thumbs/post-137.webp",
+ "https://t.me/pinews_tools/138":base+"assets/publication-thumbs/post-138.webp",
+ "https://t.me/pinews_tools/139":base+"assets/publication-thumbs/post-139.webp",
+ "https://t.me/pinews_tools/140":base+"assets/publication-thumbs/post-140.webp",
+ "https://t.me/pinews_tools/141":base+"assets/publication-thumbs/post-141.webp",
+ "https://t.me/pinews_tools/142":base+"assets/publication-thumbs/post-142.webp",
+ "https://t.me/pinews_tools/144":base+"assets/publication-thumbs/post-144.webp",
+ "https://t.me/pinews_tools/146":base+"assets/publication-thumbs/post-146.webp",
+ "https://t.me/pinews_tools/135":base+"assets/pi-news-brand-cover.webp",
+ "https://github.com/dima02121976-ui/pi-news-feed/blob/main/vk/sharex.md":base+"assets/site-thumbs/sharex.webp",
+ "https://github.com/dima02121976-ui/pi-news-feed/blob/main/apps/localsend.md":base+"assets/site-thumbs/localsend.webp"
+});
 const known={
  "https://t.me/pinews_tools/128":{type:"Книга",name:"«Укус Питона» (A Byte of Python)",url:base+"books/byte-of-python/byte-of-python-ru.pdf",bytes:794256},
  "https://t.me/pinews_tools/122":{type:"Книга",name:"Малинка без сюрпризов",url:base+"books/raspi-guide/raspi-guide-ru.pdf",bytes:78410,image:base+"assets/raspi-book-cover.jpg"},
@@ -52,7 +74,7 @@ function readFeed(xml,source){
      let length=Number(ec?.getAttribute("length"));if(Number.isSafeInteger(length)&&length>0)bytes=length;
    }
    const ts=Date.parse(str(item,"pubDate"));
-   const image=safeImage(k.image||md?.getAttribute("url")||img?.getAttribute("src")||"");
+   const image=safeImage(thumbnailOverrides[url]||k.image||md?.getAttribute("url")||img?.getAttribute("src")||"");
    return [{title:k.name||title,url,text,links,source,type:k.type||classify(title,text,source),date:Number.isFinite(ts)?ts:null,bytes,attachment,image,chars:[...text].length}];
  });
 }
