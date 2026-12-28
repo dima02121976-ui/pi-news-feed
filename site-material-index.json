@@ -2,8 +2,8 @@
   "schema_version": 1,
   "timezone": "Europe/Moscow",
   "scope": "Уникальные самостоятельные материалы на сайте; повторные ссылки на карточки и перевод одного материала не считаются новыми. Не RSS публикации, не служебные страницы.",
-  "unique_count": 18,
-  "section_unique_count": 18,
+  "unique_count": 17,
+  "section_unique_count": 17,
   "source": "Первое добавление файла в main и успешное развёртывание GitHub Pages этого коммита.",
   "materials": [
     {
@@ -191,17 +191,6 @@
           "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51803529123"
         }
       ]
-    },
-    {
-      "url": "https://dima02121976-ui.github.io/pi-news-feed/videos/pi-temperature/",
-      "title": "Малинка греется?",
-      "sections": [
-        "catalog",
-        "standalone"
-      ],
-      "published_date_msk": "2026-12-23",
-      "first_commit": "3d4537fe14c498298fbc357f8169a63949c7db85",
-      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51413724579"
     }
   ]
 }

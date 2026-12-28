@@ -24,10 +24,6 @@
 
 - [Syncthing — синхронизация папок без облака](apps/syncthing.md)
 
-## Видеоинструкции
-
-- [Малинка греется? Проверяем температуру](https://dima02121976-ui.github.io/pi-news-feed/videos/pi-temperature/)
-
 ## Библиотека
 
 - [Открытые технические книги](https://dima02121976-ui.github.io/pi-news-feed/books/)

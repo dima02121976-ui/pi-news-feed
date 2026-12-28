@@ -28,7 +28,6 @@ const thumbnailOverrides=Object.freeze({
 const known={
  "https://t.me/pinews_tools/128":{type:"Книга",name:"«Укус Питона» (A Byte of Python)",url:base+"books/byte-of-python/byte-of-python-ru.pdf",bytes:794256},
  "https://t.me/pinews_tools/122":{type:"Книга",name:"Малинка без сюрпризов",url:base+"books/raspi-guide/raspi-guide-ru.pdf",bytes:78410,image:base+"assets/raspi-book-cover.jpg"},
- "https://t.me/pinews_tools/126":{type:"Видео",name:"Малинка греется? — проверка температуры",url:base+"videos/pi-temperature/temperature.mp4",bytes:529399},
  "https://t.me/pinews_tools/123":{type:"Программа",name:"SumatraPDF — лёгкая читалка PDF"}
 };
 const str=(el,tag)=>el.getElementsByTagName(tag)[0]?.textContent?.trim()||"";
@@ -42,19 +41,25 @@ function element(tag,cls,txt){let e=document.createElement(tag);if(cls)e.classNa
 function link(url,txt,cls){let a=element("a",cls,txt);a.href=url;return a}
 function classify(title,body,source){
  let t=norm(title);if(/книг|пособи|учебник/.test(t))return"Книга";
- if(/видео|ролик/.test(t))return"Видео";
  if(/приложение|программ|утилит|windirstat|sharex|sumatrapdf/.test(t)||source==="ВК · RSS"&&/программ|инструмент|анализатор/i.test(body))return"Программа";
  if(/шутк|юмор|анекдот/.test(t))return"Юмор";
  if(/вышло|новост|релиз|обновление/.test(t))return"Новости";
  if(/raspberry|windows|android|linux|3d|провер|как |диагностик/i.test(t))return"Практика";
  return"Другое";
 }
+// Site policy: omit actual video posts, but leave the original external RSS intact.
+function isVideoItem(title,url,item){
+ if(url==="https://t.me/pinews_tools/126")return true;
+ if(/^\s*(?:🎬|📹|🎥)?\s*(?:короткое\s+)?(?:видео(?:инструкция|урок|обзор)?|ролик)(?:\s|[·:!?]|$)/i.test(title))return true;
+ const media=[...item.querySelectorAll("enclosure"),...item.getElementsByTagNameNS(mediaNS,"content")];
+ return media.some(el=>String(el.getAttribute("type")||"").toLowerCase().startsWith("video/")||String(el.getAttribute("medium")||"").toLowerCase()==="video"||/\.(?:mp4|webm|mov|m4v)(?:[?#]|$)/i.test(el.getAttribute("url")||""));
+}
 function readFeed(xml,source){
  const doc=new DOMParser().parseFromString(xml,"application/xml");
  if(doc.querySelector("parsererror")||!doc.querySelector("rss > channel"))throw Error("Некорректный RSS");
  return Array.from(doc.querySelectorAll("channel > item")).flatMap(item=>{
    let title=str(item,"title"),url=safe(str(item,"link"));
-   if(!title||!url||/^(channel created|pi news pinned (?:a |an )?(?:video|photo|message|file)|pi news unpinned)/i.test(title))return[];
+   if(!title||!url||isVideoItem(title,url,item)||/^(channel created|pi news pinned (?:a |an )?(?:video|photo|message|file)|pi news unpinned)/i.test(title))return[];
    const raw=str(item,"description"),parsed=new DOMParser().parseFromString(raw,"text/html");
    const body=parsed.body;
    for(const unwanted of body.querySelectorAll("script,style,iframe,object,embed,svg"))unwanted.remove();
@@ -96,7 +101,7 @@ function preview(p){
  if(p.image){const img=element("img");img.alt="Иллюстрация к публикации: "+p.title;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("load",()=>fallback.hidden=true);img.addEventListener("error",()=>{img.remove();fallback.hidden=false});c.prepend(img);img.src=p.image;fallback.hidden=true;}
  return c;
 }
-function actions(p){const box=element("div","actions");box.append(link(p.url,"Открыть публикацию ↗","pill"));if(p.attachment)box.append(link(p.attachment,p.type==="Книга"?"Скачать PDF":p.type==="Видео"?"Смотреть видео":"Скачать файл","pill secondary"));return box}
+function actions(p){const box=element("div","actions");box.append(link(p.url,"Открыть публикацию ↗","pill"));if(p.attachment)box.append(link(p.attachment,p.type==="Книга"?"Скачать PDF":"Скачать файл","pill secondary"));return box}
 function card(p){
  const a=element("article","post");a.dataset.date=p.date??"";a.dataset.size=p.bytes??"";a.dataset.chars=p.chars;a.dataset.title=p.title;
  const copy=element("div","copy");const h=element("h2");h.append(link(p.url,p.title));let text=p.text.replace(/\s+/g," ").trim();if(text.length>210)text=text.slice(0,207).trimEnd()+"…";
