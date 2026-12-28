@@ -1,0 +1,15 @@
+{
+  "tests": 22,
+  "pass": 22,
+  "python": "3.13.5",
+  "arch": "aarch64",
+  "scope": "synthetic fixtures and mocked commands only; no live sensor or firmware query",
+  "cli_demo_exit": 1,
+  "existing_scripts_page_sha256": "6dedf3a1214d382300a1462036c10dfa521da7257667e9c3fca87825d4e5164f",
+  "previous_public_script_count": 1,
+  "deployed": false,
+  "sources": [
+    "https://www.raspberrypi.com/documentation/computers/os.html",
+    "https://docs.kernel.org/driver-api/thermal/sysfs-api.html"
+  ]
+}

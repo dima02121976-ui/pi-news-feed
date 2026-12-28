@@ -1,0 +1,16 @@
+{
+  "source": "synthetic_demo_not_a_measurement",
+  "soc_celsius": 52.4,
+  "throttle": {
+    "hex": "0x00050000",
+    "current": [],
+    "historical": [
+      "undervoltage",
+      "throttled"
+    ],
+    "unknown_bits": "0x00000000"
+  },
+  "errors": [],
+  "complete": true,
+  "observed_at": "2026-12-28T07:56:21.298919+00:00"
+}
