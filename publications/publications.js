@@ -88,7 +88,8 @@ function sortRows(items,key){
  let cmp={new:(a,b)=>dateOrder(a,b,-1),old:(a,b)=>dateOrder(a,b,1),az:(a,b)=>a.title.localeCompare(b.title,"ru"),za:(a,b)=>b.title.localeCompare(a.title,"ru"),long:(a,b)=>b.chars-a.chars,short:(a,b)=>a.chars-b.chars,large:(a,b)=>sizeOrder(a,b,-1),small:(a,b)=>sizeOrder(a,b,1)}[key];
  return items.sort((a,b)=>cmp(a,b)||dateOrder(a,b,-1)||a.title.localeCompare(b.title,"ru")||a.url.localeCompare(b.url));
 }
-function meta(p){let m=element("div","meta");m.append(element("span","tag",p.type),element("span","source",p.source),element("span","",p.date==null?"Дата неизвестна":dateFmt.format(p.date)));return m}
+function dateNode(p){if(p.date==null)return element("span","","Дата не подтверждена");const t=element("time","",dateFmt.format(p.date));t.dateTime=new Date(p.date).toISOString();return t}
+function meta(p){let m=element("div","meta");m.append(element("span","tag",p.type),element("span","source",p.source),dateNode(p));return m}
 function preview(p){
  const c=element("div",p.type==="Книга"?"cover book":"cover");
  const fallback=element("div","fallback");fallback.append(element("strong","","PiNews"),element("span","",p.type));c.append(fallback);
@@ -102,13 +103,13 @@ function card(p){
  copy.append(meta(p),h,element("p","excerpt",text),element("p","size",num(p.chars)+" знаков"+(p.bytes!=null?" · файл "+fileSize(p.bytes):"")));
  const d=element("details");d.append(element("summary","","Читать полностью"),element("p","",p.text)); for(const l of p.links)if(l.url!==p.url&&l.url!==p.attachment)d.append(link(l.url,l.label));copy.append(d,actions(p));a.append(preview(p),copy);return a;
 }
-function table(rows){const w=element("div","table-scroll");const t=element("table");const head=element("thead"),tr=element("tr");for(const h of ["Публикация","Рубрика","Источник","Дата (МСК)","Текст","Файл"])tr.append(element("th","",h));head.append(tr);const b=element("tbody");for(const p of rows){let r=element("tr");r.dataset.date=p.date??"";r.dataset.size=p.bytes??"";r.dataset.chars=p.chars;r.dataset.title=p.title;let title=element("td","title");title.append(link(p.url,p.title),element("span","mini","Открыть публикацию ↗"));r.append(title);for(const [label,value] of [["Рубрика",p.type],["Источник",p.source],["Дата",p.date==null?"—":dateFmt.format(p.date)],["Текст",num(p.chars)+" зн."]]){let c=element("td","",value);c.dataset.label=label;r.append(c)}let f=element("td");f.dataset.label="Файл";if(p.attachment)f.append(link(p.attachment,fileSize(p.bytes)+" ↗"));else f.textContent=fileSize(p.bytes);r.append(f);b.append(r)}t.append(head,b);w.append(t);return w}
+function table(rows){const w=element("div","table-scroll");const t=element("table");const head=element("thead"),tr=element("tr");for(const h of ["Публикация","Рубрика","Источник","Дата (МСК)","Текст","Файл"])tr.append(element("th","",h));head.append(tr);const b=element("tbody");for(const p of rows){let r=element("tr");r.dataset.date=p.date??"";r.dataset.size=p.bytes??"";r.dataset.chars=p.chars;r.dataset.title=p.title;let title=element("td","title");title.append(link(p.url,p.title),element("span","mini","Открыть публикацию ↗"));r.append(title);for(const [label,value] of [["Рубрика",p.type],["Источник",p.source],["Дата",p.date==null?"Дата не подтверждена":dateFmt.format(p.date)],["Текст",num(p.chars)+" зн."]]){let c=element("td","",value);c.dataset.label=label;if(label==="Дата")c.replaceChildren(dateNode(p));r.append(c)}let f=element("td");f.dataset.label="Файл";if(p.attachment)f.append(link(p.attachment,fileSize(p.bytes)+" ↗"));else f.textContent=fileSize(p.bytes);r.append(f);b.append(r)}t.append(head,b);w.append(t);return w}
 function render(){
  const terms=norm($("search").value).trim().split(/\s+/).filter(Boolean);
  const cutoff=$("period").value?Date.now()-Number($("period").value)*86400000:null;
  const items=sortRows(all.filter(p=>(!$("type").value||$("type").value===p.type)&&(!$("source").value||$("source").value===p.source)&&(cutoff==null||p.date!=null&&p.date>=cutoff)&&terms.every(w=>norm(p.title+" "+p.text+" "+p.type+" "+p.source).includes(w))),$("sort").value);
  $("results").className="results "+view;$("results").replaceChildren(...(view==="compact"&&items.length?[table(items)]:items.map(card)));
- $("status").textContent="Показано "+num(items.length)+" из "+num(all.length);
+ $("status").textContent="Показано "+num(items.length)+" из "+num(all.length)+" публикаций ленты";
  $("empty").hidden=items.length>0;
 }
 for(const id of ["search","type","source","period","sort"])$(id).addEventListener(id==="search"?"input":"change",render);

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "timezone": "Europe/Moscow",
+  "scope": "Уникальные самостоятельные материалы на сайте; повторные ссылки на карточки и перевод одного материала не считаются новыми. Не RSS публикации, не служебные страницы.",
+  "unique_count": 18,
+  "section_unique_count": 16,
+  "source": "Первое добавление файла в main и успешное развёртывание GitHub Pages этого коммита.",
+  "materials": [
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/systemd-service-failed/",
+      "title": "Служба systemd не запускается: как найти причину",
+      "sections": [
+        "catalog",
+        "solutions"
+      ],
+      "published_date_msk": "2026-12-28",
+      "first_commit": "4219382412382da2c09e1971c6433491550c9754",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/52267595341"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/scripts/thermal-snapshot/",
+      "title": "Снимок температуры",
+      "sections": [
+        "catalog",
+        "scripts"
+      ],
+      "published_date_msk": "2026-12-28",
+      "first_commit": "904608aeb9cfd2b4338854c324bd9d4400c40c76",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/52281866855"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/tools/pi-backup-inspector/",
+      "title": "Pi Backup Inspector 1.0-rc1",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-26",
+      "first_commit": "80ecbcb98624b3dc808013253e2c55680a828264",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51971795715"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/resources/backup-check-kit/",
+      "title": "Проверка резервной копии",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-26",
+      "first_commit": "80ecbcb98624b3dc808013253e2c55680a828264",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51971795715"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/catalog/kde-connect/",
+      "title": "KDE Connect: телефон вместо мыши",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-24",
+      "first_commit": "5803d18944f7a130cec5db472afc9bf31b5854dc",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51571193864"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/catalog/3d-mounting/",
+      "title": "Карта крепёжных отверстий",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-24",
+      "first_commit": "35e9dbf28261301710f916f2178fe00d6bb48ab7",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51555775649"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/catalog/windirstat/",
+      "title": "WinDirStat",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-24",
+      "first_commit": "35e9dbf28261301710f916f2178fe00d6bb48ab7",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51555775649"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/catalog/meld/",
+      "title": "Meld",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-24",
+      "first_commit": "76196c005045b9da17bc0fb5f1cc25b671fbb480",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51513997041"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/catalog/localsend/",
+      "title": "LocalSend",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-23",
+      "first_commit": "545efde2b84c6ff1d7ac2fafe958838db9b7b83a",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51426422891"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/catalog/sharex/",
+      "title": "ShareX",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-23",
+      "first_commit": "545efde2b84c6ff1d7ac2fafe958838db9b7b83a",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51426422891"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/catalog/sumatrapdf/",
+      "title": "SumatraPDF",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-23",
+      "first_commit": "545efde2b84c6ff1d7ac2fafe958838db9b7b83a",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51426422891"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/catalog/pi-diagnostics/",
+      "title": "Диагностика Raspberry Pi",
+      "sections": [
+        "catalog"
+      ],
+      "published_date_msk": "2026-12-23",
+      "first_commit": "545efde2b84c6ff1d7ac2fafe958838db9b7b83a",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51426422891"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/books/byte-of-python/",
+      "title": "Укус Питона",
+      "sections": [
+        "books"
+      ],
+      "published_date_msk": "2026-12-24",
+      "first_commit": "35e9dbf28261301710f916f2178fe00d6bb48ab7",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51555775649"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/books/raspi-guide/",
+      "title": "Малинка без сюрпризов",
+      "sections": [
+        "books"
+      ],
+      "published_date_msk": "2026-12-24",
+      "first_commit": "35e9dbf28261301710f916f2178fe00d6bb48ab7",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51555775649"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/scripts/disk-check/",
+      "title": "Disk Check",
+      "sections": [
+        "scripts"
+      ],
+      "published_date_msk": "2026-12-25",
+      "first_commit": "3cb3256d0630fcb4b865a867bae6175e7e2ccec0",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51824349524"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/no-space-left/",
+      "title": "«No space left on device», но на диске есть место?",
+      "sections": [
+        "solutions"
+      ],
+      "published_date_msk": "2026-12-25",
+      "first_commit": "405ca4725bfde042fa319d10cff65f33398da50c",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51823608409"
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/metadata-check/",
+      "title": "Что расскажет ваше фото?",
+      "sections": [
+        "standalone"
+      ],
+      "published_date_msk": "2026-12-24",
+      "first_commit": "410022a1096d9bad5c30044904a910197ef7cffa",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51633337869",
+      "translations": [
+        {
+          "url": "https://dima02121976-ui.github.io/pi-news-feed/metadata-check/en/",
+          "lang": "en",
+          "published_date_msk": "2026-12-25",
+          "first_commit": "db08470e7852297a37edaa83feaf32ae9dc2b92f",
+          "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51803529123"
+        }
+      ]
+    },
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/videos/pi-temperature/",
+      "title": "Малинка греется?",
+      "sections": [
+        "standalone"
+      ],
+      "published_date_msk": "2026-12-23",
+      "first_commit": "3d4537fe14c498298fbc357f8169a63949c7db85",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/51413724579"
+    }
+  ]
+}
