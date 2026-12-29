@@ -13,6 +13,7 @@
 | Stamp Bridge | 0.1.0 | Python 3.9+ с `zoneinfo` | Установленная база IANA (системная либо пакет `tzdata`, если системная недоступна); иных пакетов не требует | [MIT](utilities/stamp-bridge/LICENSE) |
 | Table Shape | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/table-shape/LICENSE) |
 | Name Preflight | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/name-preflight/LICENSE) |
+| Local Asset Preflight | 0.1.0 | Linux / Raspberry Pi OS, Python 3.9+ с POSIX `dir_fd`, `O_DIRECTORY`, `O_NOFOLLOW` и `stat(..., follow_symlinks=False)` | Нет; стандартная библиотека, требуются указанные файловые возможности ОС | [MIT](utilities/local-asset-preflight/LICENSE) |
 
 ## JPEG Metadata Check
 - [Описание и ограничения](metadata-check/README.md), [интерфейс](metadata-check/index.html), [сценарий](metadata-check/app.mjs), [анализатор](metadata-check/core.mjs).
@@ -58,6 +59,12 @@
 - [Документация](utilities/name-preflight/README.md), [исходник](utilities/name-preflight/name_preflight.py).
 - Стандартные модули argparse, collections, json, os, re, unicodedata. Предварительная проверка имён одной папки перед переносом в Windows; не полная модель NTFS, не переименование, не проверка содержимого.
 - 28 синтетических тестов на Raspberry Pi Linux; Windows не проверялся. По умолчанию только счётчики; режим `--show-names` явно показывает имена.
+
+## Local Asset Preflight
+- [Документация](utilities/local-asset-preflight/README.md), [исходник](utilities/local-asset-preflight/local_asset_preflight.py), [тесты](utilities/local-asset-preflight/test_local_asset_preflight.py).
+- Стандартные модули argparse, collections, html.parser, json, os, pathlib, re, stat, sys, urllib.parse. Требуются POSIX-возможности: `dir_fd`, `O_DIRECTORY`, `O_NOFOLLOW`, `stat(..., follow_symlinks=False)`; при их отсутствии утилита прекращает работу. Сторонние пакеты не нужны.
+- Проверяет существование обычных локальных файлов для `img src` и `link rel=stylesheet` в одном доверенном HTML-файле; до 1 МиБ и 5000 ссылок. Не открывает содержимое ресурсов, не обращается к сети, не меняет файлы; не HTML-валидатор, не проверяет все ссылки сайта и не гарантирует безопасность.
+- 43 синтетических теста подтверждены на Raspberry Pi Linux Python 3.13.5. Windows напрямую не поддерживается; другие системы отдельно не тестировались.
 
 ## Отдельный учебный комплект
 
