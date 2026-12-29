@@ -1,20 +1,66 @@
 # Зависимости и лицензии собственных инструментов Pi News
 
-Проверено по исходному коду и документации репозитория 26 декабря 2026 года. Сведения относятся к указанным версиям инструментов, а не ко всем материалам каталога.
+Проверено по исходному коду, опубликованным README и лицензиям репозитория 29 декабря 2026 года. Сведения относятся к конкретным версиям инструментов, а не ко всем материалам каталога. Публичный исходный код сам по себе не означает наличия открытой лицензии.
 
 | Инструмент | Версия | Среда исполнения | Внешние программные зависимости | Лицензия |
 |---|---|---|---|---|
 | JPEG Metadata Check | 1.0 | Современный браузер с JavaScript-модулями и Canvas | Нет; `app.mjs` импортирует только собственный `core.mjs` | [MIT](metadata-check/LICENSE) |
-| Disk Check | 1.0.0 | Linux, Python 3.8+ | Нет; стандартная библиотека: argparse, json, os, sys, pathlib | [MIT](scripts/disk-check/LICENSE) |
+| Disk Check | 1.0.0 | Linux, Python 3.8+ | Нет; стандартная библиотека | [MIT](scripts/disk-check/LICENSE) |
+| Pi News Local Toolkit | 1.0 | Современный браузер с JavaScript-модулями; для SHA-256 — HTTPS или защищённый локальный контекст | Нет; собственный `core.mjs`, браузерные API | Отдельная лицензия в каталоге инструмента не найдена; не считать MIT по умолчанию |
+| Pi Backup Inspector | 1.0-rc1 | Python 3.10+; локальный браузер для интерфейса | Нет; стандартная библиотека и собственный `core.py` | [MIT](tools/pi-backup-inspector/LICENSE) |
+| Снимок температуры (Thermal Snapshot) | 0.1 | Raspberry Pi OS / Linux, Python 3.9+ | Python — стандартная библиотека; режим Pi требует штатный `vcgencmd` и доступ к нему, Linux — доступ к thermal sysfs | [MIT](scripts/thermal-snapshot/LICENSE) |
+| JSON Guard | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/json-guard/LICENSE) |
+| Stamp Bridge | 0.1.0 | Python 3.9+ с `zoneinfo` | Установленная база IANA (системная либо пакет `tzdata`, если системная недоступна); иных пакетов не требует | [MIT](utilities/stamp-bridge/LICENSE) |
+| Table Shape | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/table-shape/LICENSE) |
+| Name Preflight | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/name-preflight/LICENSE) |
 
 ## JPEG Metadata Check
 - [Описание и ограничения](metadata-check/README.md), [интерфейс](metadata-check/index.html), [сценарий](metadata-check/app.mjs), [анализатор](metadata-check/core.mjs).
-- Анализирует доступные сегменты JPEG, не все возможные сведения файла. Вход до 25 МБ; создание отдельной копии использует перекодирование Canvas (до 24 Мп / 8000 px по стороне); абсолютная анонимность не гарантируется.
+- Анализирует доступные сегменты JPEG, не все сведения файла. Вход до 25 МБ; создание отдельной копии использует перекодирование Canvas (до 24 Мп / 8000 px по стороне); абсолютная анонимность не гарантируется.
 - Документировано 14 тестов на искусственных JPEG; физические телефоны не тестировались. Для тестов нужен Node.js с встроенным `node:test`, это не зависимость пользовательского интерфейса.
 
 ## Disk Check
-- [Описание и ограничения](scripts/disk-check/README.md), [исходник](scripts/disk-check/disk_check.py).
+- [Документация](scripts/disk-check/README.md), [исходник](scripts/disk-check/disk_check.py).
 - Использует `os.statvfs`, не устанавливает пакеты и не изменяет файлы. Не поддерживает Windows, не оценивает здоровье накопителя/индивидуальные квоты.
-- Документировано 8 тестов на Linux, включая Raspberry Pi 4B. Тесты запускаются через стандартный `unittest`.
+- Импорты: argparse, json, os, sys, pathlib. Документировано 8 тестов на Linux, включая Raspberry Pi 4B; тесты через стандартный `unittest`.
+
+## Pi News Local Toolkit
+- [Документация](tools/local-toolkit/README.md), [интерфейс](tools/local-toolkit/index.html), [приложение](tools/local-toolkit/app.mjs), [ядро](tools/local-toolkit/core.mjs).
+- SHA-256, кодировки, JSON, diff, cron, права Linux, systemd, расчёт резервов, предварительное обезличивание, копия изображений, STL, филамент, Markdown. Ограничения каждого инструмента описаны в README; это не гарантия приватности или корректности конфигурации.
+- Для воспроизводимой сборки и 14 тестов нужен Node.js (контрольный запуск v24.24.0, встроенные модули, npm-пакеты не нужны). Для работы опубликованного интерфейса Node.js не нужен. Физические мобильные устройства не проверены.
+
+## Pi Backup Inspector 1.0-rc1
+- [Документация](tools/pi-backup-inspector/README.md), [ZIP с исходниками](tools/pi-backup-inspector/Pi-Backup-Inspector-1.0-rc1.zip), [SHA-256](tools/pi-backup-inspector/SHA256SUMS.txt).
+- Локальное чтение папок, ZIP и TAR; CRC/SHA-256 и сравнение, CLI либо браузер через 127.0.0.1. Стандартные модули включают http.server, pathlib, hashlib, tarfile, zipfile, gzip, lzma, zlib, json, csv; не использует сторонние пакеты. Не извлекает и не изменяет источники.
+- Релиз-кандидат: 18/18 синтетических тестов на ARM64 и x86_64 Linux. Ранее подтверждён браузерный тест v3; для RC1 повторный браузерный тест не подтверждён. Windows не проверялся, готового EXE нет. Не означает доказанного восстановления.
+
+## Thermal Snapshot
+- [Документация](scripts/thermal-snapshot/README.md), [исходник](scripts/thermal-snapshot/pinews_thermal_snapshot.py), [ZIP](scripts/thermal-snapshot/Pi-News-Thermal-Snapshot-0.1.zip).
+- Стандартные модули argparse, datetime, json, pathlib, re, subprocess. Режим Pi вызывает `vcgencmd` с тайм-аутом; Linux читает thermal sysfs. Ничего не устанавливает, не вызывает sudo, не меняет службы и параметры.
+- Документировано 22 синтетических теста; точность датчиков, фактическое оборудование и все версии прошивок не подтверждены. Не система защиты.
+
+## JSON Guard
+- [Документация](utilities/json-guard/README.md), [исходник](utilities/json-guard/json_guard.py), [ZIP](utilities/json-guard/JSON-Guard-0.1.0.zip).
+- Стандартные модули argparse, json, os, stat, sys. Локальная проверка грамматики и строгого профиля совместимости JSON до 4 МиБ, без вывода ключей и значений; не JSON Schema и не семантическая проверка настроек.
+- 24 синтетических теста документированы на Raspberry Pi Linux; Windows отдельно не проверялся.
+
+## Stamp Bridge
+- [Документация](utilities/stamp-bridge/README.md), [исходник](utilities/stamp-bridge/stamp_bridge.py).
+- Стандартные модули argparse, datetime, json, re, zoneinfo. Преобразование только заданного времени; база IANA может отсутствовать, тогда нужна системная база или `tzdata`. Будущие и исторические смещения зависят от версии базы.
+- 29 синтетических тестов на Raspberry Pi Linux; Windows не проверялся. Не источник времени публикации.
+
+## Table Shape
+- [Документация](utilities/table-shape/README.md), [исходник](utilities/table-shape/table_shape.py).
+- Стандартные модули argparse, csv, io, json, os, pathlib, stat. Структура UTF-8 CSV/TSV до 4 МиБ с явно указанным разделителем; не анализ формул или бизнес-правил, не XLSX.
+- 28 синтетических тестов на Raspberry Pi Linux; Windows не проверялся. Не изменяет исходник, не выводит значения ячеек.
+
+## Name Preflight
+- [Документация](utilities/name-preflight/README.md), [исходник](utilities/name-preflight/name_preflight.py).
+- Стандартные модули argparse, collections, json, os, re, unicodedata. Предварительная проверка имён одной папки перед переносом в Windows; не полная модель NTFS, не переименование, не проверка содержимого.
+- 28 синтетических тестов на Raspberry Pi Linux; Windows не проверялся. По умолчанию только счётчики; режим `--show-names` явно показывает имена.
+
+## Отдельный учебный комплект
+
+[Проверка резервной копии](resources/backup-check-kit/README.md) — практическое занятие на вымышленных файлах, не полноценная программа резервирования. Для учебного Python-кода требуется 3.10+, стандартная библиотека (argparse, hashlib, io, json, pathlib, stat, tempfile, zipfile); Windows не проверялся. Комплект бесплатен для использования, отдельная лицензия распространения не заявлена.
 
 Лицензии сторонних программ, о которых рассказывает каталог, определяются отдельно их правообладателями. При обновлении собственных инструментов этот перечень должен быть сверен с новыми импортами и лицензиями.
