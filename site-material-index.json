@@ -14,8 +14,8 @@
         "solutions"
       ],
       "published_date_msk": "2026-12-29",
-      "first_commit": null,
-      "deployment": null
+      "first_commit": "5cf4801e213281f4a9f8a274033df2bd76673789",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/52508410217"
     },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/windows-authenticode/",
