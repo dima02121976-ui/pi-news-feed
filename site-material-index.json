@@ -2,10 +2,21 @@
   "schema_version": 1,
   "timezone": "Europe/Moscow",
   "scope": "Уникальные самостоятельные материалы на сайте; повторные ссылки на карточки и перевод одного материала не считаются новыми. Не RSS публикации, не служебные страницы.",
-  "unique_count": 18,
-  "section_unique_count": 18,
+  "unique_count": 19,
+  "section_unique_count": 19,
   "source": "Первое добавление файла в main и успешное развёртывание GitHub Pages этого коммита.",
   "materials": [
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/windows-authenticode/",
+      "title": "Windows: подпись установщика — что проверить до запуска",
+      "sections": [
+        "catalog",
+        "solutions"
+      ],
+      "published_date_msk": "2026-12-29",
+      "first_commit": null,
+      "deployment": null
+    },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/utilities/json-guard/",
       "title": "JSON Guard 0.1.0: проверка JSON-файла",
