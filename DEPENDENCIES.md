@@ -14,6 +14,7 @@
 | Table Shape | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/table-shape/LICENSE) |
 | Name Preflight | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/name-preflight/LICENSE) |
 | Local Asset Preflight | 0.1.0 | Linux / Raspberry Pi OS, Python 3.9+ с POSIX `dir_fd`, `O_DIRECTORY`, `O_NOFOLLOW` и `stat(..., follow_symlinks=False)` | Нет; стандартная библиотека, требуются указанные файловые возможности ОС | [MIT](utilities/local-asset-preflight/LICENSE) |
+| Transfer ETA | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/transfer-eta/LICENSE) |
 
 ## JPEG Metadata Check
 - [Описание и ограничения](metadata-check/README.md), [интерфейс](metadata-check/index.html), [сценарий](metadata-check/app.mjs), [анализатор](metadata-check/core.mjs).
@@ -65,6 +66,11 @@
 - Стандартные модули argparse, collections, html.parser, json, os, pathlib, re, stat, sys, urllib.parse. Требуются POSIX-возможности: `dir_fd`, `O_DIRECTORY`, `O_NOFOLLOW`, `stat(..., follow_symlinks=False)`; при их отсутствии утилита прекращает работу. Сторонние пакеты не нужны.
 - Проверяет существование обычных локальных файлов для `img src` и `link rel=stylesheet` в одном доверенном HTML-файле; до 1 МиБ и 5000 ссылок. Не открывает содержимое ресурсов, не обращается к сети, не меняет файлы; не HTML-валидатор, не проверяет все ссылки сайта и не гарантирует безопасность.
 - 43 синтетических теста подтверждены на Raspberry Pi Linux Python 3.13.5. Windows напрямую не поддерживается; другие системы отдельно не тестировались.
+
+## Transfer ETA
+- [Документация](utilities/transfer-eta/README.md), [исходник](utilities/transfer-eta/transfer_eta.py), [тесты](utilities/transfer-eta/test_transfer_eta.py).
+- Стандартные модули argparse, fractions, json, re, sys. Точная расчётная длительность передачи по заданным объёму, скорости и условной доле скорости; SI/IEC и бит/байт различаются. Округление вверх до секунды, ограниченные числовые входы. Не измеряет сеть, не читает пользовательские файлы и не изменяет данные.
+- 39 синтетических тестов и четыре примера CLI на Raspberry Pi Linux Python 3.13.5. Windows и другие системы отдельно не тестировались. Это модель, не гарантия фактического времени.
 
 ## Отдельный учебный комплект
 
