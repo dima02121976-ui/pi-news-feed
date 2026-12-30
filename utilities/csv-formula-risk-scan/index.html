@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Formula Risk Scan 1.0.0 — проверка CSV перед импортом | Pi News</title>
+<meta name="description" content="Локальная проверка полей CSV на признаки формул. Выбор разделителя, отчёт JSON, пример ложного сигнала и ограничения.">
+<link rel="canonical" href="https://dima02121976-ui.github.io/pi-news-feed/utilities/csv-formula-risk-scan/"><link rel="icon" href="../../favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121f;color:#edf5ff;font:18px/1.63 system-ui,sans-serif;overflow-wrap:anywhere}main,nav,footer{width:min(100% - 32px,760px);margin:auto}nav,footer,.links{display:flex;flex-wrap:wrap;gap:12px 22px;padding:18px 0}nav,footer,.meta{font-size:15px;color:#b8cbe0}a{color:#77e9fa;text-underline-offset:4px}h1,h2{line-height:1.16;text-wrap:balance}h1{font-size:clamp(30px,5vw,46px);margin:14px 0}h2{font-size:26px;margin:36px 0 12px}img{width:100%;height:auto;border-radius:16px}code{color:#ffde86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#15283d;border-left:4px solid #65e3ee;padding:14px;font-size:16px}figure{margin:22px 0}figcaption{font-size:16px;color:#c6d6e8}.cta{background:#71efda;color:#061627;border-radius:10px;padding:11px 16px;text-decoration:none;font-weight:700}.links{align-items:center}footer{margin-top:30px;border-top:1px solid #30465c}a:focus-visible{outline:3px solid #ffdc74;outline-offset:4px}@media print{nav,.links,footer{display:none}body,code,a,figcaption,.meta{background:white;color:black}pre{background:white}}
+</style><script data-goatcounter="https://pinews-tools.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><nav aria-label="Навигация"><a href="../../">Pi News</a><a href="../../catalog/">Каталог</a><a href="../../support/">Поддержка</a></nav>
+<main><div class="meta">Python 3.10+ · MIT · <time datetime="2026-12-30">30.12.2026</time></div>
+<h1>CSV Formula Risk Scan 1.0.0</h1>
+<p>Перед открытием чужой выгрузки в электронной таблице проверьте её как текст. Некоторые значения редактор может принять за формулы. Утилита укажет номера подозрительных полей, не вычисляя выражения и не изменяя исходный файл.</p>
+<figure><img src="scan.svg" width="960" height="480" alt="Пример таблицы. Во второй записи, во втором столбце выделено значение −42."><figcaption>Минус в начале поля требует проверки. В этом примере перед нами обычное отрицательное число.</figcaption></figure>
+<div class="links"><a class="cta" href="csv-formula-risk-scan-1.0.0.zip" download>Скачать ZIP · 4 637 байт</a><a href="csv_formula_risk_scan.py" download>Скрипт · 1 553 байта</a><a href="https://github.com/dima02121976-ui/pi-news-feed/tree/main/utilities/csv-formula-risk-scan/">Код и тесты</a></div>
+<h2>Как проверить выгрузку</h2>
+<p>Распакуйте архив. В папке со скриптом откройте терминал. Подставьте путь к локальному CSV вместо <code>data.csv</code>. Для Windows с Python Launcher замените <code>python3</code> на <code>py -3</code>. Дополнительные пакеты не нужны.</p>
+<p>Для файла с запятыми выполните одну команду.</p><pre><code>python3 csv_formula_risk_scan.py "data.csv"</code></pre>
+<p>Если поля разделены точкой с запятой, укажите её явно. Для табуляции используйте <code>tab</code>, для вертикальной черты — <code>pipe</code>.</p>
+<pre><code>python3 csv_formula_risk_scan.py -d semicolon "data.csv"</code></pre>
+<h2>Как читать результат</h2>
+<p>Вот пример содержимого файла с точкой с запятой. Сохраните его в UTF-8, чтобы повторить проверку.</p>
+<pre><code>item;value
+A;-42
+B;10</code></pre>
+<p>Для этого файла сканер вернул <code>records = 3</code> и <code>risks = 1</code>. В списке <code>first_100</code> указаны запись 2, столбец 2 и маркер <code>-</code>. Нумерация начинается с единицы и включает заголовок. Перенос строки внутри кавычек остаётся частью записи.</p>
+<p>В JSON попадают первые 100 совпадений без значений ячеек. Общее число учитывает все совпадения. Код выхода 0 означает отсутствие сигналов, 1 — наличие совпадений, 2 — ошибку ввода или чтения.</p>
+<h2>Что проверка может пропустить</h2>
+<p><strong>Это эвристика. Нулевой результат не гарантирует безопасности.</strong> Сканер ищет начальные знаки <code>= + - @</code> и их полноширинные варианты, пропуская пробелы и некоторые невидимые символы. Телефоны с плюсом и отрицательные числа могут вызвать ложный сигнал.</p>
+<p>Используйте тот же разделитель, что и при импорте. Иначе несколько колонок могут выглядеть как одно поле. Поддерживается UTF-8 с BOM или без него, стандартные двойные кавычки и их удвоение. Для очень длинных полей действует ограничение модуля csv.</p>
+<p>Просмотрите отмеченные записи в текстовом редакторе. При импорте выбирайте текстовый тип полей и отключайте вычисление формул, если редактор это позволяет. Скрипт не очищает CSV и не отправляет данные по сети.</p>
+<h2>Проверка загрузки</h2><p>SHA-256 архива</p><pre><code>6274fb0202ad7e10cc45def0df64c59397384aabb994a71f4604b548b3c3290d</code></pre>
+<p><a href="SHA256SUMS">Контрольные суммы файлов</a> · <a href="LICENSE">MIT</a>. В Linux прошли пять групп тестов с девятью запусками. Windows и Raspberry Pi отдельно не проверялись.</p>
+<pre><code>python3 -m unittest -v test_scan</code></pre>
+<p>Источники — <a href="https://owasp.org/www-community/attacks/CSV_Injection">OWASP о формулах в CSV</a> и <a href="https://docs.python.org/3/library/csv.html">документация Python csv</a>.</p></main><footer><a href="../../catalog/">Все материалы</a><a href="../../solutions/">Технические решения</a></footer></body></html>

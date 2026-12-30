@@ -19,6 +19,7 @@
 | [Transfer ETA 0.1.0](utilities/transfer-eta/README.md) | Опубликованы исходники на GitHub, MIT; 39 синтетических тестов на Raspberry Pi Linux | Пользователи, планирующие перенос данных по указанной скорости, без автоматического измерения сети |
 | [LineEnding Audit 0.1.0](utilities/line-ending-audit/README.md) | Опубликованы исходники на GitHub, MIT · Python 3.10+ | Проверка LF, CRLF и CR в локальном UTF-8 файле до 4 МиБ без исправлений |
 | [CIDR Compare 1.0.0](utilities/cidr-compare/README.md) | Опубликован на сайте и GitHub, MIT · Python 3.10+ | Проверка пересечения двух сетей одного семейства IPv4 или IPv6 без сетевых запросов |
+| [CSV Formula Risk Scan 1.0.0](utilities/csv-formula-risk-scan/README.md) | Опубликован на сайте и GitHub, MIT · Python 3.10+ | Проверка CSV на возможные формулы перед импортом без изменения исходного файла |
 
 [Практический набор «Проверка резервной копии»](resources/backup-check-kit/README.md) также доступен отдельно: вымышленные файлы и 10 учебных тестов, не реальная система резервирования, не отдельный MIT-релиз.
 

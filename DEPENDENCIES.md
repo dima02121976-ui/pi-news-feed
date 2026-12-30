@@ -17,6 +17,7 @@
 | Transfer ETA | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/transfer-eta/LICENSE) |
 | LineEnding Audit | 0.1.0 | Python 3.10+ | Стандартная библиотека | [MIT](utilities/line-ending-audit/LICENSE) |
 | CIDR Compare | 1.0.0 | Python 3.10+ | Стандартная библиотека | [MIT](utilities/cidr-compare/LICENSE) |
+| CSV Formula Risk Scan | 1.0.0 | Python 3.10+ | Стандартная библиотека | [MIT](utilities/csv-formula-risk-scan/LICENSE) |
 
 ## JPEG Metadata Check
 - [Описание и ограничения](metadata-check/README.md), [интерфейс](metadata-check/index.html), [сценарий](metadata-check/app.mjs), [анализатор](metadata-check/core.mjs).
@@ -81,6 +82,10 @@
 ## CIDR Compare
 - [Документация](utilities/cidr-compare/README.md), [исходник](utilities/cidr-compare/cidr_compare.py), [тесты](utilities/cidr-compare/test_cidr_compare.py).
 - Проверка пересечения двух сетей одного семейства IPv4 или IPv6 без сетевых запросов. Только стандартная библиотека Python.
+
+## CSV Formula Risk Scan
+- [Документация](utilities/csv-formula-risk-scan/README.md), [исходник](utilities/csv-formula-risk-scan/csv_formula_risk_scan.py), [тесты](utilities/csv-formula-risk-scan/test_scan.py).
+- Стандартные модули argparse, csv, json и re. Эвристика для локальных CSV в UTF-8. Возможны пропуски и ложные сигналы.
 
 ## Отдельный учебный комплект
 
