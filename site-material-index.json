@@ -14,8 +14,8 @@
         "solutions"
       ],
       "published_date_msk": "2026-12-30",
-      "first_commit": null,
-      "deployment": null
+      "first_commit": "5ee9844944a37fc4e7b28c9a62d578a6dabcdbe9",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/52704153941"
     },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/windows-storage-sense/",
