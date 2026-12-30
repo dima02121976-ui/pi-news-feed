@@ -13,7 +13,9 @@
         "catalog",
         "solutions"
       ],
-      "published_date_msk": "2026-12-30"
+      "published_date_msk": "2026-12-30",
+      "first_commit": "769e3aadb679f933f64ec88335c21a6f3aef2a3d",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/52816491782"
     },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/windows-winget-export/",
