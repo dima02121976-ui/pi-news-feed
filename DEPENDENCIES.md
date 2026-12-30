@@ -1,6 +1,6 @@
 # Зависимости и лицензии собственных инструментов Pi News
 
-Проверено по исходному коду, опубликованным README и лицензиям репозитория 29 декабря 2026 года. Сведения относятся к конкретным версиям инструментов, а не ко всем материалам каталога. Публичный исходный код сам по себе не означает наличия открытой лицензии.
+Проверено по исходному коду, опубликованным README и лицензиям репозитория 30 декабря 2026 года. Сведения относятся к конкретным версиям инструментов, а не ко всем материалам каталога. Публичный исходный код сам по себе не означает наличия открытой лицензии.
 
 | Инструмент | Версия | Среда исполнения | Внешние программные зависимости | Лицензия |
 |---|---|---|---|---|
@@ -15,6 +15,8 @@
 | Name Preflight | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/name-preflight/LICENSE) |
 | Local Asset Preflight | 0.1.0 | Linux / Raspberry Pi OS, Python 3.9+ с POSIX `dir_fd`, `O_DIRECTORY`, `O_NOFOLLOW` и `stat(..., follow_symlinks=False)` | Нет; стандартная библиотека, требуются указанные файловые возможности ОС | [MIT](utilities/local-asset-preflight/LICENSE) |
 | Transfer ETA | 0.1.0 | Python 3.9+ | Нет; стандартная библиотека | [MIT](utilities/transfer-eta/LICENSE) |
+| LineEnding Audit | 0.1.0 | Python 3.10+ | Стандартная библиотека | [MIT](utilities/line-ending-audit/LICENSE) |
+| CIDR Compare | 1.0.0 | Python 3.10+ | Стандартная библиотека | [MIT](utilities/cidr-compare/LICENSE) |
 
 ## JPEG Metadata Check
 - [Описание и ограничения](metadata-check/README.md), [интерфейс](metadata-check/index.html), [сценарий](metadata-check/app.mjs), [анализатор](metadata-check/core.mjs).
@@ -71,6 +73,14 @@
 - [Документация](utilities/transfer-eta/README.md), [исходник](utilities/transfer-eta/transfer_eta.py), [тесты](utilities/transfer-eta/test_transfer_eta.py).
 - Стандартные модули argparse, fractions, json, re, sys. Точная расчётная длительность передачи по заданным объёму, скорости и условной доле скорости; SI/IEC и бит/байт различаются. Округление вверх до секунды, ограниченные числовые входы. Не измеряет сеть, не читает пользовательские файлы и не изменяет данные.
 - 39 синтетических тестов и четыре примера CLI на Raspberry Pi Linux Python 3.13.5. Windows и другие системы отдельно не тестировались. Это модель, не гарантия фактического времени.
+
+## LineEnding Audit
+- [Документация](utilities/line-ending-audit/README.md), [исходник](utilities/line-ending-audit/line_ending_audit.py), [тесты](utilities/line-ending-audit/test_line_ending_audit.py).
+- Проверка LF, CRLF и CR в локальном UTF-8 файле до 4 МиБ без исправлений. Только стандартная библиотека Python.
+
+## CIDR Compare
+- [Документация](utilities/cidr-compare/README.md), [исходник](utilities/cidr-compare/cidr_compare.py), [тесты](utilities/cidr-compare/test_cidr_compare.py).
+- Проверка пересечения двух сетей одного семейства IPv4 или IPv6 без сетевых запросов. Только стандартная библиотека Python.
 
 ## Отдельный учебный комплект
 
