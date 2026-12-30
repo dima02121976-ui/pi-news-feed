@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480"><title>Пример сравнения ёмкости батареи, 40 из 50 Вт·ч</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#061e38"/><stop offset="1" stop-color="#34205f"/></linearGradient><linearGradient id="bar" x2=".9" y2=".4"><stop stop-color="#51ecfa"/><stop offset="1" stop-color="#b9ff64"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#bddaff" opacity=".22"/></pattern></defs>
+<rect width="960" height="480" fill="url(#bg)"/><rect width="960" height="480" fill="url(#grid)"/>
+<g font-family="sans-serif" font-weight="bold" fill="#eefaff"><text x="86" y="118" font-size="46">Ёмкость батареи</text><text x="860" y="116" font-size="31" text-anchor="end" fill="#fdd294">ПРИМЕР</text>
+<rect x="90" y="170" width="740" height="158" rx="30" fill="#101d38" stroke="#b6ccee" stroke-width="7"/><path d="M846 211h14q15 0 15 14v48q0 14-15 14h-14Z" fill="#b6ccee"/>
+<rect x="110" y="190" width="560" height="118" rx="14" fill="url(#bar)"/><rect x="680" y="190" width="130" height="118" rx="14" fill="#3e466e"/><text x="144" y="273" font-size="73" fill="#062539">40 Вт·ч</text>
+<path d="M110 352v16h700v-16" stroke="#faac6a" stroke-width="5" fill="none"/><text x="460" y="418" font-size="39" text-anchor="middle" fill="#ffcd8c">50 Вт·ч по проекту</text></g></svg>

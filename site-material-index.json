@@ -2,10 +2,19 @@
   "schema_version": 1,
   "timezone": "Europe/Moscow",
   "scope": "Уникальные самостоятельные материалы на сайте; повторные ссылки на карточки и перевод одного материала не считаются новыми. Не RSS публикации, не служебные страницы.",
-  "unique_count": 24,
-  "section_unique_count": 24,
+  "unique_count": 25,
+  "section_unique_count": 25,
   "source": "Первое добавление файла в main и успешное развёртывание GitHub Pages этого коммита.",
   "materials": [
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/windows-battery-report/",
+      "title": "Как прочитать отчёт о батарее ноутбука в Windows 11",
+      "sections": [
+        "catalog",
+        "solutions"
+      ],
+      "published_date_msk": "2026-12-30"
+    },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/windows-winget-export/",
       "title": "Как перенести список программ на новый ПК с помощью WinGet",
@@ -13,7 +22,9 @@
         "catalog",
         "solutions"
       ],
-      "published_date_msk": "2026-12-30"
+      "published_date_msk": "2026-12-30",
+      "first_commit": "04ddf8895a668de7e1eed25f3d26fa755fddce63",
+      "deployment": "https://github.com/dima02121976-ui/pi-news-feed/actions/runs/52815856833"
     },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/utilities/cidr-compare/",
