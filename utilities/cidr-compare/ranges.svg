@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">Сеть B занимает правую половину сети A, 128 адресов из 256</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071b39"/><stop offset="1" stop-color="#271557"/></linearGradient>
+<linearGradient id="a"><stop stop-color="#00acff"/><stop offset="1" stop-color="#6a7eff"/></linearGradient>
+<linearGradient id="b"><stop stop-color="#fff577"/><stop offset="1" stop-color="#ff9965"/></linearGradient>
+<pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#d2edff" opacity=".2"/></pattern>
+</defs>
+<rect width="960" height="480" fill="url(#bg)"/><rect width="960" height="480" fill="url(#dot)"/>
+<g font-family="sans-serif" font-weight="700" fill="#f4faff">
+<text x="94" y="122" font-size="62">CIDR Compare</text><text x="866" y="118" text-anchor="end" fill="#6bfff2" font-size="32">IPv4</text>
+<rect x="96" y="156" width="768" height="88" rx="18" fill="url(#a)"/>
+<rect x="480" y="244" width="384" height="16" fill="#ffe579" opacity=".5"/>
+<rect x="480" y="260" width="384" height="88" rx="18" fill="url(#b)"/>
+<g fill="#07162d" font-size="36"><text x="128" y="213">A  /24</text><text x="830" y="213" text-anchor="end">256</text><text x="511" y="317">B  /25</text><text x="830" y="317" text-anchor="end">128</text></g>
+<path d="M480 156V244M96 255V351" stroke="#c4edff" stroke-dasharray="6 7" stroke-width="3"/>
+<g font-size="32"><text x="92" y="397">.0</text><text x="480" y="397" text-anchor="middle">.128</text><text x="864" y="397" text-anchor="end">.255</text></g></g></svg>

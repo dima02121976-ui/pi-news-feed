@@ -2,10 +2,19 @@
   "schema_version": 1,
   "timezone": "Europe/Moscow",
   "scope": "Уникальные самостоятельные материалы на сайте; повторные ссылки на карточки и перевод одного материала не считаются новыми. Не RSS публикации, не служебные страницы.",
-  "unique_count": 22,
-  "section_unique_count": 22,
+  "unique_count": 23,
+  "section_unique_count": 23,
   "source": "Первое добавление файла в main и успешное развёртывание GitHub Pages этого коммита.",
   "materials": [
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/utilities/cidr-compare/",
+      "title": "CIDR Compare 1.0.0 — как проверить пересечение двух подсетей",
+      "sections": [
+        "catalog",
+        "standalone"
+      ],
+      "published_date_msk": "2026-12-30"
+    },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/linux-memory-available/",
       "title": "Куда делась оперативная память? Linux: MemFree и MemAvailable",

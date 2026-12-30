@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIDR Compare 1.0.0 — как проверить пересечение двух подсетей | Pi News</title>
+<meta name="description" content="Как сравнить две сети IPv4 или IPv6 перед настройкой VPN. Пример расчёта, расшифровка JSON и бесплатная утилита на Python без сетевых запросов.">
+<link rel="canonical" href="https://dima02121976-ui.github.io/pi-news-feed/utilities/cidr-compare/"><link rel="icon" href="../../favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121f;color:#edf5ff;font:18px/1.63 system-ui,sans-serif;overflow-wrap:anywhere}main,nav,footer{width:min(100% - 32px,760px);margin:auto}nav,footer,.links{display:flex;flex-wrap:wrap;gap:12px 22px;padding:18px 0}nav,footer,.meta{font-size:15px;color:#b8cbe0}a{color:#77e9fa;text-underline-offset:4px}h1,h2{line-height:1.16;text-wrap:balance}h1{font-size:clamp(30px,5vw,46px);margin:14px 0}h2{font-size:26px;margin:36px 0 12px}img{width:100%;height:auto;border-radius:16px}code{color:#ffde86}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#15283d;border-left:4px solid #65e3ee;padding:14px;font-size:16px}figure{margin:22px 0}figcaption{font-size:16px;color:#c6d6e8}.cta{background:#71efda;color:#061627;border-radius:10px;padding:11px 16px;text-decoration:none;font-weight:700}.links{align-items:center}footer{margin-top:30px;border-top:1px solid #30465c}a:focus-visible{outline:3px solid #ffdc74;outline-offset:4px}@media print{nav,.links,footer{display:none}body,code,a,figcaption,.meta{background:white;color:black}pre{background:white}}
+</style><script data-goatcounter="https://pinews-tools.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><nav aria-label="Навигация"><a href="../../">Pi News</a><a href="../../catalog/">Каталог</a><a href="../../support/">Поддержка</a></nav>
+<main><div class="meta">Python 3.10+ · MIT · <time datetime="2026-12-30">30.12.2026</time></div>
+<h1>Пересекаются ли две подсети?</h1>
+<p>Перед настройкой VPN сравните адреса домашней и удалённой сети. Даже если начала диапазонов разные, часть адресов может совпасть. CIDR Compare 1.0.0 проверяет это локально по двум записям вида «адрес/длина префикса».</p>
+<figure><img width="960" height="480" src="ranges.svg" alt="Сеть A охватывает адреса от .0 до .255, а сеть B — от .128 до .255."><figcaption>У обеих сетей первые три числа одинаковы — 192.0.2. На шкале показано последнее число адреса.</figcaption></figure>
+<div class="links"><a class="cta" href="cidr-compare-1.0.0.zip" download>Скачать ZIP · 6 749 байт</a><a href="cidr_compare.py" download>Только Python · 1 224 байта</a><a href="https://github.com/dima02121976-ui/pi-news-feed/tree/main/utilities/cidr-compare/">Код и тесты на GitHub</a></div>
+<h2>Проверьте на примере</h2>
+<p>Распакуйте архив, откройте терминал в папке с файлом <code>cidr_compare.py</code> и выполните команду. В Windows с установленным Python Launcher замените <code>python3</code> на <code>py -3</code>. Дополнительные пакеты не нужны.</p>
+<pre><code>python3 cidr_compare.py 192.0.2.0/24 192.0.2.128/25</code></pre>
+<p>Первая сеть содержит 256 адресов. Вторая целиком лежит в первой. В ответе JSON найдите три поля.</p>
+<ul><li><code>relation</code> — <code>b_inside_a</code>. Вторая сеть входит в первую. При обратном порядке ответ будет <code>a_inside_b</code>.</li>
+<li><code>intersection</code> — <code>192.0.2.128/25</code>. Это общий диапазон.</li>
+<li><code>addresses</code> — <code>"128"</code>. Учитываются все адреса, включая границы диапазона. Число передаётся строкой для точности при работе с IPv6.</li></ul>
+<p>Для сравнения попробуйте две соседние половины той же сети.</p>
+<pre><code>python3 cidr_compare.py 192.0.2.0/25 192.0.2.128/25</code></pre>
+<p>Первая заканчивается на .127, вторая начинается с .128. Ответ <code>disjoint</code> означает, что общих адресов нет, а <code>intersection</code> равен <code>null</code>. Для двух одинаковых сетей результат будет <code>equal</code>.</p>
+<h2>Если команда вернула ошибку</h2>
+<p>Сравнивайте IPv4 с IPv4 или IPv6 с IPv6. Укажите адрес начала сети. Например, <code>192.0.2.1/24</code> вызовет ошибку. Для целой сети укажите <code>192.0.2.0/24</code>, для одного адреса — <code>192.0.2.1/32</code>. Код выхода 2 означает ошибку ввода, 0 — успешное сравнение при любом результате.</p>
+<h2>Что остаётся проверить вручную</h2>
+<p>Утилита не читает маршруты, не обращается к сети и не меняет настройки. Если диапазоны совпадают, проверьте, куда система направляет трафик для нужного адреса. По одному пересечению нельзя определить, работает ли VPN. Введённые адреса видны в JSON и могут сохраниться в истории терминала.</p>
+<h2>Проверка загрузки</h2>
+<p>SHA-256 архива версии 1.0.0</p><pre><code>242bd56c184835414c04ec83b3cbfa9e0395dbeb3c6975a4424f9ee4146dc4c7</code></pre>
+<p>Для сверки в PowerShell выполните команду в папке загрузки. Если хеш отличается, не запускайте файл.</p>
+<pre><code>Get-FileHash .\cidr-compare-1.0.0.zip -Algorithm SHA256</code></pre>
+<p>В архиве есть <a href="SHA256SUMS">контрольные суммы файлов</a> и <a href="LICENSE">лицензия MIT</a>. На Linux проверены два теста командной строки. Запуск в Windows отдельно не проверялся.</p>
+<pre><code>python3 -m unittest -v test_cidr_compare</code></pre>
+<p>Первоисточники — <a href="https://docs.python.org/3/library/ipaddress.html">модуль Python ipaddress</a> и <a href="https://www.rfc-editor.org/rfc/rfc5737.html">RFC 5737 об адресах для примеров</a>.</p>
+</main><footer><a href="../../catalog/">Все материалы</a><a href="../../solutions/">Технические решения</a></footer></body></html>
