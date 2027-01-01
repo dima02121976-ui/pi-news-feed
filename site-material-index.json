@@ -2,10 +2,19 @@
   "schema_version": 1,
   "timezone": "Europe/Moscow",
   "scope": "Уникальные самостоятельные материалы на сайте; повторные ссылки на карточки и перевод одного материала не считаются новыми. Не RSS публикации, не служебные страницы.",
-  "unique_count": 29,
-  "section_unique_count": 29,
+  "unique_count": 30,
+  "section_unique_count": 30,
   "source": "Первое добавление файла в main и успешное развёртывание GitHub Pages этого коммита.",
   "materials": [
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/bash-redirection/",
+      "title": "Почему ошибки не попали в лог Bash?",
+      "sections": [
+        "catalog",
+        "solutions"
+      ],
+      "published_date_msk": "2027-01-01"
+    },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/systemd-calendar/",
       "title": "Почему таймер systemd запускается на три часа позже?",
