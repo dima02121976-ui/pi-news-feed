@@ -1,0 +1,58 @@
+[
+  {
+    "ref": "01",
+    "unit": "A",
+    "arrival": "2026-12-29",
+    "departure": "2027-01-06",
+    "active": true
+  },
+  {
+    "ref": "02",
+    "unit": "A",
+    "arrival": "2026-12-30",
+    "departure": "2027-01-01",
+    "active": true
+  },
+  {
+    "ref": "03",
+    "unit": "A",
+    "arrival": "2027-01-02",
+    "departure": "2027-01-04",
+    "active": true
+  },
+  {
+    "ref": "04",
+    "unit": "A",
+    "arrival": "2027-01-06",
+    "departure": "2027-01-07",
+    "active": true
+  },
+  {
+    "ref": "05",
+    "unit": "B",
+    "arrival": "2027-01-01",
+    "departure": "2027-01-05",
+    "active": true
+  },
+  {
+    "ref": "06",
+    "unit": "B",
+    "arrival": "2027-01-02",
+    "departure": "2027-01-06",
+    "active": true
+  },
+  {
+    "ref": "07",
+    "unit": "B",
+    "arrival": "2027-01-03",
+    "departure": "2027-01-04",
+    "active": true
+  },
+  {
+    "ref": "08",
+    "unit": "B",
+    "arrival": "2027-01-02",
+    "departure": "2027-01-08",
+    "active": false
+  }
+]
