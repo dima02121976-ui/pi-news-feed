@@ -2,10 +2,19 @@
   "schema_version": 1,
   "timezone": "Europe/Moscow",
   "scope": "Уникальные самостоятельные материалы на сайте; повторные ссылки на карточки и перевод одного материала не считаются новыми. Не RSS публикации, не служебные страницы.",
-  "unique_count": 34,
-  "section_unique_count": 34,
+  "unique_count": 35,
+  "section_unique_count": 35,
   "source": "Первое добавление файла в main и успешное развёртывание GitHub Pages этого коммита.",
   "materials": [
+    {
+      "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/sqlite-not-in/",
+      "title": "Почему NOT IN пропустил датчик без показаний?",
+      "sections": [
+        "catalog",
+        "solutions"
+      ],
+      "published_date_msk": "2027-01-02"
+    },
     {
       "url": "https://dima02121976-ui.github.io/pi-news-feed/solutions/find-print0/",
       "title": "Три файла, четыре строки. Почему wc -l завышает результат?",
