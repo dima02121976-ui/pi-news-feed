@@ -8,6 +8,7 @@ const thumbnailOverrides=Object.freeze({
  "https://t.me/pinews_tools/118":base+"assets/publication-thumbs/post-118.webp",
  "https://t.me/pinews_tools/131":base+"assets/kdeconnect-pinews.jpg",
  "https://t.me/pinews_tools/149":base+"assets/publication-thumbs/post-149.webp",
+ "https://t.me/pinews_tools/150":base+"assets/publication-thumbs/post-150.webp",
  "https://t.me/pinews_tools/152":base+"assets/publication-thumbs/post-152.webp",
  "https://t.me/pinews_tools/155":base+"assets/publication-thumbs/post-155.webp",
  "https://t.me/pinews_tools/156":base+"assets/publication-thumbs/post-156.webp",
