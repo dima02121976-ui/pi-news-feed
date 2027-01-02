@@ -7,6 +7,13 @@ const base="https://dima02121976-ui.github.io/pi-news-feed/";
 const thumbnailOverrides=Object.freeze({
  "https://t.me/pinews_tools/118":base+"assets/publication-thumbs/post-118.webp",
  "https://t.me/pinews_tools/131":base+"assets/kdeconnect-pinews.jpg",
+ "https://t.me/pinews_tools/148":base+"assets/publication-thumbs/post-148.webp",
+ "https://t.me/pinews_tools/151":base+"assets/publication-thumbs/post-151.webp",
+ "https://t.me/pinews_tools/153":base+"assets/publication-thumbs/post-153.webp",
+ "https://t.me/pinews_tools/154":base+"assets/publication-thumbs/post-154.webp",
+ "https://t.me/pinews_tools/157":base+"assets/publication-thumbs/post-157.webp",
+ "https://t.me/pinews_tools/161":base+"assets/publication-thumbs/post-161.webp",
+ "https://t.me/pinews_tools/162":base+"assets/publication-thumbs/post-162.webp",
  "https://t.me/pinews_tools/149":base+"assets/publication-thumbs/post-149.webp",
  "https://t.me/pinews_tools/150":base+"assets/publication-thumbs/post-150.webp",
  "https://t.me/pinews_tools/152":base+"assets/publication-thumbs/post-152.webp",
