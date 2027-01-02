@@ -5,6 +5,8 @@ const mediaNS="http://search.yahoo.com/mrss/";
 const base="https://dima02121976-ui.github.io/pi-news-feed/";
 // Curated, first-party website thumbnails; exact article URLs only. RSS and attachments stay unchanged.
 const thumbnailOverrides=Object.freeze({
+ "https://t.me/pinews_tools/118":base+"assets/publication-thumbs/post-118.webp",
+ "https://t.me/pinews_tools/131":base+"assets/kdeconnect-pinews.jpg",
  "https://t.me/pinews_tools/149":base+"assets/publication-thumbs/post-149.webp",
  "https://t.me/pinews_tools/152":base+"assets/publication-thumbs/post-152.webp",
  "https://t.me/pinews_tools/155":base+"assets/publication-thumbs/post-155.webp",
