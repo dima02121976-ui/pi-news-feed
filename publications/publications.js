@@ -141,7 +141,9 @@ $("reset").addEventListener("click",()=>{$("search").value="";$("type").value=""
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
 Promise.allSettled(feeds.map(async ([path,source])=>{const response=await fetch(path,{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);return readFeed(await response.text(),source)})).then(results=>{
- const seen=new Set();all=results.flatMap(x=>x.status==="fulfilled"?x.value:[]).filter(p=>{if(seen.has(p.url))return false;seen.add(p.url);return true});
+ // Exclude the superseded post and service notice only from the Telegram cards.
+ const inactive=new Set(["https://t.me/pinews_tools/117","https://t.me/pinews_tools/135"]);
+ const seen=new Set();all=results.flatMap(x=>x.status==="fulfilled"?x.value:[]).filter(p=>{if((p.source==="Telegram"&&inactive.has(p.url))||seen.has(p.url))return false;seen.add(p.url);return true});
  const failed=results.filter(x=>x.status==="rejected").length;
  if(failed){$("alert").hidden=false;$("alert").textContent=failed===results.length?"Лента временно недоступна. Попробуйте обновить страницу или откройте каталог.":"Один из источников временно недоступен. Показаны доступные публикации."}
  render();
