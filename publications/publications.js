@@ -5,6 +5,13 @@ const mediaNS="http://search.yahoo.com/mrss/";
 const base="https://dima02121976-ui.github.io/pi-news-feed/";
 // Curated, first-party website thumbnails; exact article URLs only. RSS and attachments stay unchanged.
 const thumbnailOverrides=Object.freeze({
+ "https://t.me/pinews_tools/149":base+"assets/publication-thumbs/post-149.webp",
+ "https://t.me/pinews_tools/152":base+"assets/publication-thumbs/post-152.webp",
+ "https://t.me/pinews_tools/155":base+"assets/publication-thumbs/post-155.webp",
+ "https://t.me/pinews_tools/156":base+"assets/publication-thumbs/post-156.webp",
+ "https://t.me/pinews_tools/158":base+"assets/publication-thumbs/post-158.webp",
+ "https://t.me/pinews_tools/159":base+"assets/publication-thumbs/post-159.webp",
+ "https://t.me/pinews_tools/160":base+"assets/publication-thumbs/post-160.webp",
  "https://t.me/pinews_tools/115":base+"assets/publication-thumbs/post-115.webp",
  "https://t.me/pinews_tools/119":base+"assets/publication-thumbs/post-119.webp",
  "https://t.me/pinews_tools/120":base+"assets/publication-thumbs/post-120.webp",
