@@ -1,0 +1,4 @@
+[
+  {"supplier": "A", "sku": "S000", "unit_price": 450},
+  {"supplier": "B", "sku": "S000", "unit_price": 500}
+]
